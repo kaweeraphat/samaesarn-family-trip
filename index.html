@@ -5,10 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ทริปแสมสาร • บ้านพักรับรองหาดน้ำหนาว (28–30 ธ.ค. 2569)</title>
   <link rel="stylesheet" href="./styles.css" />
+  <script src="./supabase-client.js" defer></script>
   <style>
     * {
       -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
     }
 
     html, body {
@@ -157,7 +162,26 @@
   </div>
 
   <!-- App Shell -->
-  <div id="appShell" class="app-shell bg-sand flex flex-col">
+  <div id="authGate" class="fixed inset-0 z-[100] flex items-center justify-center bg-sand px-5 py-8">
+    <div class="w-full max-w-sm rounded-3xl border border-sandBeige/35 bg-white p-6 shadow-phone">
+      <div class="mb-4 flex items-center gap-2">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-seaDeep text-white">🌊</span>
+        <div>
+          <h1 class="font-semibold text-seaDeep">ทริปครอบครัวแสมสาร</h1>
+          <p class="text-xs text-muted">เข้าสู่ระบบเพื่อดูและแก้ไขข้อมูลทริปร่วมกัน</p>
+        </div>
+      </div>
+      <form id="signInForm" class="space-y-3">
+        <label for="signInEmail" class="block text-xs font-medium text-seaDeep">อีเมลสมาชิกครอบครัว</label>
+        <input id="signInEmail" name="email" type="email" autocomplete="email" required class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" placeholder="name@example.com" />
+        <button id="sendSignInLink" type="submit" class="w-full rounded-xl bg-seaDeep px-4 py-2.5 text-sm font-semibold text-white">ส่งลิงก์เข้าสู่ระบบ</button>
+      </form>
+      <p id="authStatus" class="mt-3 min-h-5 text-xs leading-relaxed text-muted" role="status" aria-live="polite">ใช้ได้เฉพาะอีเมลที่ได้รับเชิญ</p>
+      <button id="authSignOut" type="button" onclick="signOut()" class="hidden mt-2 text-xs font-medium text-rose-700">ออกจากระบบแล้วลองอีกครั้ง</button>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell bg-sand flex flex-col" hidden>
     <!-- Scrollable Content Container -->
     <div id="appScroll" class="app-scroll flex-1 pb-28">
       <!-- Sticky Top Header + Mode Switcher -->
@@ -200,6 +224,10 @@
         </div>
         <!-- Subtle Mode Hint Banner -->
         <div id="modeBanner" class="mt-2 px-2.5 py-1 rounded-xl text-[11px] flex items-center justify-between transition-all"></div>
+        <div class="mt-1 flex items-center justify-between gap-2 text-[10px] text-muted">
+          <span id="signedInEmail" class="truncate"></span>
+          <button type="button" onclick="signOut()" class="shrink-0 rounded-lg px-2 py-1 font-medium text-rose-700 hover:bg-rose-50">ออกจากระบบ</button>
+        </div>
       </header>
 
       <!-- Main Dynamic Content -->
@@ -271,6 +299,9 @@
     // Storage & Default Data (Zero fake phone numbers / booking IDs / hours)
     // =========================================================================
     const STORAGE_KEY = 'samaesarn_family_trip_2569_v1';
+    const SUPABASE_URL = 'https://plkvxpylhmtmyzhlknpq.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_g0-vTdB1D3zZ0hjRCxRDsA_hSpXoEqn';
+    const TRIP_RECORD_ID = 'samaesarn-family-trip';
 
     const STATUS_OPTIONS = [
       'ยืนยันแล้ว',
@@ -499,11 +530,207 @@
       }
     }
 
-    function saveState() {
+    function cacheState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (err) {
         showToast('บันทึกข้อมูลไม่สำเร็จ (พื้นที่เบราว์เซอร์เต็มหรือถูกปิดกั้น)');
+      }
+    }
+
+    let supabaseClient = null;
+    let activeSession = null;
+    let activeUserId = null;
+    let cloudReady = false;
+    let cloudSaveTimer = null;
+    let cloudSaveQueue = Promise.resolve();
+    let pendingSessionLoad = null;
+
+    function getSharedTripData(sourceState = state) {
+      const { ui, ...tripData } = sourceState;
+      return tripData;
+    }
+
+    async function writeTripData(tripData) {
+      const { error } = await supabaseClient
+        .from('trip_state')
+        .upsert({
+          id: TRIP_RECORD_ID,
+          data: tripData,
+          updated_at: new Date().toISOString()
+        });
+      if (error) throw error;
+    }
+
+    function queueCloudSave() {
+      clearTimeout(cloudSaveTimer);
+      cloudSaveTimer = setTimeout(() => {
+        const tripData = getSharedTripData();
+        cloudSaveQueue = cloudSaveQueue
+          .catch(() => {})
+          .then(async () => {
+            if (!cloudReady || !activeSession) return;
+            await writeTripData(tripData);
+          })
+          .catch((error) => {
+            console.error('Unable to save trip data to Supabase:', error);
+            showToast('ซิงก์ข้อมูลไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง');
+          });
+      }, 400);
+    }
+
+    function saveState() {
+      cacheState();
+      if (cloudReady && activeSession) queueCloudSave();
+    }
+
+    function showAuthGate(message, canSignOut = false) {
+      document.getElementById('appShell').hidden = true;
+      document.getElementById('authGate').hidden = false;
+      document.getElementById('authStatus').textContent = message;
+      document.getElementById('authSignOut').hidden = !canSignOut;
+    }
+
+    async function loadTripForSession(session) {
+      cloudReady = false;
+      activeSession = session;
+      showAuthGate('กำลังโหลดข้อมูลทริป…', true);
+
+      const localState = loadState();
+      const { data: row, error } = await supabaseClient
+        .from('trip_state')
+        .select('data')
+        .eq('id', TRIP_RECORD_ID)
+        .maybeSingle();
+      if (error) throw error;
+      if (!activeSession || activeSession.user.id !== session.user.id) return;
+
+      if (row) {
+        if (!row.data || typeof row.data !== 'object' || Array.isArray(row.data)) {
+          throw new Error('Trip data has an invalid format');
+        }
+        const defaults = getDefaultData();
+        state = {
+          ...defaults,
+          ...row.data,
+          ui: { ...defaults.ui, ...localState.ui }
+        };
+      } else {
+        state = localState;
+        await writeTripData(getSharedTripData());
+        if (!activeSession || activeSession.user.id !== session.user.id) return;
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        showToast('บันทึกสำเนาในอุปกรณ์นี้ไม่สำเร็จ');
+      }
+      activeSession = session;
+      activeUserId = session.user.id;
+      cloudReady = true;
+      document.getElementById('signedInEmail').textContent = session.user.email || '';
+      document.getElementById('authGate').hidden = true;
+      document.getElementById('appShell').hidden = false;
+      render();
+    }
+
+    function activateSession(session) {
+      if (cloudReady && activeUserId === session.user.id) return Promise.resolve();
+      if (pendingSessionLoad?.userId === session.user.id) return pendingSessionLoad.promise;
+
+      const promise = loadTripForSession(session);
+      pendingSessionLoad = { userId: session.user.id, promise };
+      return promise.finally(() => {
+        if (pendingSessionLoad?.promise === promise) pendingSessionLoad = null;
+      });
+    }
+
+    function handleAuthFailure(error) {
+      console.error('Unable to initialize shared trip data:', error);
+      showAuthGate(`เชื่อมต่อข้อมูลทริปไม่สำเร็จ: ${error.message}`, Boolean(activeSession));
+    }
+
+    async function sendSignInLink(event) {
+      event.preventDefault();
+      if (!supabaseClient) {
+        showAuthGate('โหลดระบบเข้าสู่ระบบไม่สำเร็จ กรุณารีเฟรชหน้า');
+        return;
+      }
+
+      const email = document.getElementById('signInEmail').value.trim();
+      const button = document.getElementById('sendSignInLink');
+      button.disabled = true;
+      document.getElementById('authStatus').textContent = 'กำลังส่งลิงก์เข้าสู่ระบบ…';
+
+      try {
+        const { error } = await supabaseClient.auth.signInWithOtp({
+          email,
+          options: {
+            emailRedirectTo: `${window.location.origin}${window.location.pathname}`,
+            shouldCreateUser: false
+          }
+        });
+        if (error) throw error;
+        document.getElementById('authStatus').textContent = `ส่งลิงก์เข้าสู่ระบบไปที่ ${email} แล้ว`;
+      } catch (error) {
+        document.getElementById('authStatus').textContent = `ส่งลิงก์ไม่สำเร็จ: ${error.message}`;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function flushCloudSave() {
+      clearTimeout(cloudSaveTimer);
+      cloudSaveTimer = null;
+      if (!cloudReady || !activeSession) return;
+      const tripData = getSharedTripData();
+      cloudSaveQueue = cloudSaveQueue
+        .catch(() => {})
+        .then(() => writeTripData(tripData));
+      await cloudSaveQueue;
+    }
+
+    async function signOut() {
+      try {
+        await flushCloudSave();
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) throw error;
+      } catch (error) {
+        showToast(`ออกจากระบบไม่สำเร็จ: ${error.message}`);
+      }
+    }
+
+    async function initializeAuth() {
+      document.getElementById('signInForm').addEventListener('submit', sendSignInLink);
+      if (!window.tripSupabase?.createClient) {
+        showAuthGate('โหลดระบบเข้าสู่ระบบไม่สำเร็จ กรุณารีเฟรชหน้า');
+        return;
+      }
+
+      supabaseClient = window.tripSupabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      supabaseClient.auth.onAuthStateChange((event, session) => {
+        if (event === 'SIGNED_OUT') {
+          cloudReady = false;
+          activeSession = null;
+          activeUserId = null;
+          state = loadState();
+          document.getElementById('signedInEmail').textContent = '';
+          showAuthGate('ออกจากระบบแล้ว ใช้อีเมลที่ได้รับเชิญเพื่อเข้าสู่ระบบ');
+        } else if (event === 'SIGNED_IN' && session) {
+          window.setTimeout(() => {
+            activateSession(session).catch(handleAuthFailure);
+          }, 0);
+        }
+      });
+
+      const { data, error } = await supabaseClient.auth.getSession();
+      if (error) {
+        handleAuthFailure(error);
+      } else if (data.session) {
+        activateSession(data.session).catch(handleAuthFailure);
+      } else {
+        showAuthGate('ใช้ได้เฉพาะอีเมลที่ได้รับเชิญ');
       }
     }
 
@@ -1715,8 +1942,7 @@
       showToast('รีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้นแล้ว');
     }
 
-    // Boot app
-    render();
+    document.addEventListener('DOMContentLoaded', initializeAuth, { once: true });
   </script>
 </body>
 </html>

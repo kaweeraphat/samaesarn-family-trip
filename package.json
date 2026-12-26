@@ -1,0 +1,11 @@
+{
+  "name": "samaesarn-family-trip",
+  "private": true,
+  "scripts": {
+    "build:client": "esbuild supabase-client-entry.js --bundle --minify --format=iife --legal-comments=external --outfile=supabase-client.js"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "2.121.0",
+    "esbuild": "0.28.2"
+  }
+}
