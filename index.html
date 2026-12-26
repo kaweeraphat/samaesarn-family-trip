@@ -162,22 +162,17 @@
   </div>
 
   <!-- App Shell -->
-  <div id="authGate" class="fixed inset-0 z-[100] flex items-center justify-center bg-sand px-5 py-8">
+  <div id="connectionGate" class="fixed inset-0 z-[100] flex items-center justify-center bg-sand px-5 py-8">
     <div class="w-full max-w-sm rounded-3xl border border-sandBeige/35 bg-white p-6 shadow-phone">
       <div class="mb-4 flex items-center gap-2">
         <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-seaDeep text-white">🌊</span>
         <div>
           <h1 class="font-semibold text-seaDeep">ทริปครอบครัวแสมสาร</h1>
-          <p class="text-xs text-muted">เข้าสู่ระบบเพื่อดูและแก้ไขข้อมูลทริปร่วมกัน</p>
+          <p class="text-xs text-muted">กำลังโหลดข้อมูลทริปร่วมกัน</p>
         </div>
       </div>
-      <form id="signInForm" class="space-y-3">
-        <label for="signInEmail" class="block text-xs font-medium text-seaDeep">อีเมลสมาชิกครอบครัว</label>
-        <input id="signInEmail" name="email" type="email" autocomplete="email" required class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" placeholder="name@example.com" />
-        <button id="sendSignInLink" type="submit" class="w-full rounded-xl bg-seaDeep px-4 py-2.5 text-sm font-semibold text-white">ส่งลิงก์เข้าสู่ระบบ</button>
-      </form>
-      <p id="authStatus" class="mt-3 min-h-5 text-xs leading-relaxed text-muted" role="status" aria-live="polite">ใช้ได้เฉพาะอีเมลที่ได้รับเชิญ</p>
-      <button id="authSignOut" type="button" onclick="signOut()" class="hidden mt-2 text-xs font-medium text-rose-700">ออกจากระบบแล้วลองอีกครั้ง</button>
+      <p id="connectionStatus" class="text-xs leading-relaxed text-muted" role="status" aria-live="polite">กำลังเชื่อมต่อข้อมูลทริป…</p>
+      <button id="retryConnection" type="button" onclick="initializeApp()" class="hidden mt-3 w-full rounded-xl bg-seaDeep px-4 py-2.5 text-sm font-semibold text-white">ลองเชื่อมต่ออีกครั้ง</button>
     </div>
   </div>
 
@@ -199,7 +194,7 @@
               </span>
               <h1 class="text-sm font-semibold text-seaDeep truncate">ทริปแสมสาร</h1>
             </div>
-            <p class="text-[11px] text-muted mt-0.5 truncate">28–30 ธ.ค. 2569 • พ่อ แม่ ลูก</p>
+            <p class="text-[11px] text-muted mt-0.5 truncate">28–30 ธ.ค. 2569 • ทุกคนที่มีลิงก์แก้ไขได้</p>
           </div>
 
           <!-- Role Switcher: Child (Edit) / Parent (Read) -->
@@ -224,10 +219,6 @@
         </div>
         <!-- Subtle Mode Hint Banner -->
         <div id="modeBanner" class="mt-2 px-2.5 py-1 rounded-xl text-[11px] flex items-center justify-between transition-all"></div>
-        <div class="mt-1 flex items-center justify-between gap-2 text-[10px] text-muted">
-          <span id="signedInEmail" class="truncate"></span>
-          <button type="button" onclick="signOut()" class="shrink-0 rounded-lg px-2 py-1 font-medium text-rose-700 hover:bg-rose-50">ออกจากระบบ</button>
-        </div>
       </header>
 
       <!-- Main Dynamic Content -->
@@ -299,8 +290,6 @@
     // Storage & Default Data (Zero fake phone numbers / booking IDs / hours)
     // =========================================================================
     const STORAGE_KEY = 'samaesarn_family_trip_2569_v1';
-    const EMAIL_LINK_COOLDOWN_KEY = 'samaesarn_email_link_cooldown_until';
-    const EMAIL_LINK_COOLDOWN_MS = 60 * 1000;
     const SUPABASE_URL = 'https://plkvxpylhmtmyzhlknpq.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_g0-vTdB1D3zZ0hjRCxRDsA_hSpXoEqn';
     const TRIP_RECORD_ID = 'samaesarn-family-trip';
@@ -541,15 +530,10 @@
     }
 
     let supabaseClient = null;
-    let activeSession = null;
-    let activeUserId = null;
     let cloudReady = false;
     let cloudSaveTimer = null;
     let cloudSaveQueue = Promise.resolve();
-    let pendingSessionLoad = null;
-    let emailLinkRequestPending = false;
-    let emailLinkCooldownUntil = 0;
-    let emailLinkCooldownInterval = null;
+    let pendingAppLoad = null;
 
     function getSharedTripData(sourceState = state) {
       const { ui, ...tripData } = sourceState;
@@ -574,7 +558,7 @@
         cloudSaveQueue = cloudSaveQueue
           .catch(() => {})
           .then(async () => {
-            if (!cloudReady || !activeSession) return;
+            if (!cloudReady) return;
             await writeTripData(tripData);
           })
           .catch((error) => {
@@ -586,20 +570,18 @@
 
     function saveState() {
       cacheState();
-      if (cloudReady && activeSession) queueCloudSave();
+      if (cloudReady) queueCloudSave();
     }
 
-    function showAuthGate(message, canSignOut = false) {
+    function showConnectionError(error) {
       document.getElementById('appShell').hidden = true;
-      document.getElementById('authGate').hidden = false;
-      document.getElementById('authStatus').textContent = message;
-      document.getElementById('authSignOut').hidden = !canSignOut;
+      document.getElementById('connectionGate').hidden = false;
+      document.getElementById('connectionStatus').textContent = `เชื่อมต่อข้อมูลทริปไม่สำเร็จ: ${error.message}`;
+      document.getElementById('retryConnection').hidden = false;
     }
 
-    async function loadTripForSession(session) {
+    async function loadSharedTripData() {
       cloudReady = false;
-      activeSession = session;
-      showAuthGate('กำลังโหลดข้อมูลทริป…', true);
 
       const localState = loadState();
       const { data: row, error } = await supabaseClient
@@ -608,7 +590,6 @@
         .eq('id', TRIP_RECORD_ID)
         .maybeSingle();
       if (error) throw error;
-      if (!activeSession || activeSession.user.id !== session.user.id) return;
 
       if (row) {
         if (!row.data || typeof row.data !== 'object' || Array.isArray(row.data)) {
@@ -623,7 +604,6 @@
       } else {
         state = localState;
         await writeTripData(getSharedTripData());
-        if (!activeSession || activeSession.user.id !== session.user.id) return;
       }
 
       try {
@@ -631,165 +611,44 @@
       } catch (error) {
         showToast('บันทึกสำเนาในอุปกรณ์นี้ไม่สำเร็จ');
       }
-      activeSession = session;
-      activeUserId = session.user.id;
       cloudReady = true;
-      document.getElementById('signedInEmail').textContent = session.user.email || '';
-      document.getElementById('authGate').hidden = true;
+      document.getElementById('connectionGate').hidden = true;
       document.getElementById('appShell').hidden = false;
       render();
     }
 
-    function activateSession(session) {
-      if (cloudReady && activeUserId === session.user.id) return Promise.resolve();
-      if (pendingSessionLoad?.userId === session.user.id) return pendingSessionLoad.promise;
+    async function initializeApp() {
+      if (pendingAppLoad) return pendingAppLoad;
 
-      const promise = loadTripForSession(session);
-      pendingSessionLoad = { userId: session.user.id, promise };
-      return promise.finally(() => {
-        if (pendingSessionLoad?.promise === promise) pendingSessionLoad = null;
-      });
-    }
+      pendingAppLoad = (async () => {
+        cloudReady = false;
+        document.getElementById('appShell').hidden = true;
+        document.getElementById('connectionGate').hidden = false;
+        document.getElementById('connectionStatus').textContent = 'กำลังเชื่อมต่อข้อมูลทริป…';
+        document.getElementById('retryConnection').hidden = true;
 
-    function handleAuthFailure(error) {
-      console.error('Unable to initialize shared trip data:', error);
-      showAuthGate(`เชื่อมต่อข้อมูลทริปไม่สำเร็จ: ${error.message}`, Boolean(activeSession));
-    }
-
-    function updateEmailLinkButton() {
-      const button = document.getElementById('sendSignInLink');
-      const secondsLeft = Math.ceil((emailLinkCooldownUntil - Date.now()) / 1000);
-      button.disabled = emailLinkRequestPending || secondsLeft > 0;
-      button.textContent = secondsLeft > 0
-        ? `ส่งลิงก์อีกครั้งได้ใน ${secondsLeft} วินาที`
-        : 'ส่งลิงก์เข้าสู่ระบบ';
-
-      if (secondsLeft <= 0 && emailLinkCooldownInterval) {
-        clearInterval(emailLinkCooldownInterval);
-        emailLinkCooldownInterval = null;
-        try {
-          localStorage.removeItem(EMAIL_LINK_COOLDOWN_KEY);
-        } catch (error) {
-          // Cooldown still expires in memory when browser storage is unavailable.
+        if (!window.tripSupabase?.createClient) {
+          throw new Error('โหลดระบบฐานข้อมูลไม่สำเร็จ กรุณารีเฟรชหน้า');
         }
-      }
-    }
 
-    function startEmailLinkCooldown(duration = EMAIL_LINK_COOLDOWN_MS) {
-      emailLinkCooldownUntil = Date.now() + duration;
-      try {
-        localStorage.setItem(EMAIL_LINK_COOLDOWN_KEY, String(emailLinkCooldownUntil));
-      } catch (error) {
-        // Cooldown still applies in this page when browser storage is unavailable.
-      }
-      if (emailLinkCooldownInterval) clearInterval(emailLinkCooldownInterval);
-      updateEmailLinkButton();
-      emailLinkCooldownInterval = setInterval(updateEmailLinkButton, 1000);
-    }
-
-    function restoreEmailLinkCooldown() {
-      try {
-        const savedUntil = Number(localStorage.getItem(EMAIL_LINK_COOLDOWN_KEY));
-        if (Number.isFinite(savedUntil) && savedUntil > Date.now()) {
-          emailLinkCooldownUntil = savedUntil;
-          updateEmailLinkButton();
-          emailLinkCooldownInterval = setInterval(updateEmailLinkButton, 1000);
-        }
-      } catch (error) {
-        // No persisted cooldown is available; requests are still guarded while pending.
-      }
-    }
-
-    async function sendSignInLink(event) {
-      event.preventDefault();
-      if (emailLinkRequestPending || emailLinkCooldownUntil > Date.now()) return;
-      if (!supabaseClient) {
-        showAuthGate('โหลดระบบเข้าสู่ระบบไม่สำเร็จ กรุณารีเฟรชหน้า');
-        return;
-      }
-
-      const email = document.getElementById('signInEmail').value.trim();
-      emailLinkRequestPending = true;
-      updateEmailLinkButton();
-      document.getElementById('authStatus').textContent = 'กำลังส่งลิงก์เข้าสู่ระบบ…';
-
-      try {
-        const { error } = await supabaseClient.auth.signInWithOtp({
-          email,
-          options: {
-            emailRedirectTo: `${window.location.origin}${window.location.pathname}`,
-            shouldCreateUser: false
+        supabaseClient = window.tripSupabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+          auth: {
+            autoRefreshToken: false,
+            persistSession: false,
+            detectSessionInUrl: false
           }
         });
-        if (error) throw error;
-        document.getElementById('authStatus').textContent = `ส่งลิงก์เข้าสู่ระบบไปที่ ${email} แล้ว หากยังไม่พบ โปรดตรวจโฟลเดอร์สแปมและรอก่อนขอลิงก์ใหม่`;
-        startEmailLinkCooldown();
-      } catch (error) {
-        const message = error.message || 'เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ';
-        const isRateLimit = error.status === 429 || /rate.?limit|too many requests|security purposes/i.test(message);
-        if (isRateLimit) startEmailLinkCooldown();
-        document.getElementById('authStatus').textContent = isRateLimit
-          ? `ระบบจำกัดการส่งอีเมลชั่วคราว (${message}) โปรดรอก่อนลองอีกครั้ง`
-          : `ส่งลิงก์ไม่สำเร็จ: ${message}`;
-      } finally {
-        emailLinkRequestPending = false;
-        updateEmailLinkButton();
-      }
-    }
+        await loadSharedTripData();
+      })()
+        .catch((error) => {
+          console.error('Unable to load shared trip data:', error);
+          showConnectionError(error);
+        })
+        .finally(() => {
+          pendingAppLoad = null;
+        });
 
-    async function flushCloudSave() {
-      clearTimeout(cloudSaveTimer);
-      cloudSaveTimer = null;
-      if (!cloudReady || !activeSession) return;
-      const tripData = getSharedTripData();
-      cloudSaveQueue = cloudSaveQueue
-        .catch(() => {})
-        .then(() => writeTripData(tripData));
-      await cloudSaveQueue;
-    }
-
-    async function signOut() {
-      try {
-        await flushCloudSave();
-        const { error } = await supabaseClient.auth.signOut();
-        if (error) throw error;
-      } catch (error) {
-        showToast(`ออกจากระบบไม่สำเร็จ: ${error.message}`);
-      }
-    }
-
-    async function initializeAuth() {
-      document.getElementById('signInForm').addEventListener('submit', sendSignInLink);
-      restoreEmailLinkCooldown();
-      if (!window.tripSupabase?.createClient) {
-        showAuthGate('โหลดระบบเข้าสู่ระบบไม่สำเร็จ กรุณารีเฟรชหน้า');
-        return;
-      }
-
-      supabaseClient = window.tripSupabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-      supabaseClient.auth.onAuthStateChange((event, session) => {
-        if (event === 'SIGNED_OUT') {
-          cloudReady = false;
-          activeSession = null;
-          activeUserId = null;
-          state = loadState();
-          document.getElementById('signedInEmail').textContent = '';
-          showAuthGate('ออกจากระบบแล้ว ใช้อีเมลที่ได้รับเชิญเพื่อเข้าสู่ระบบ');
-        } else if (event === 'SIGNED_IN' && session) {
-          window.setTimeout(() => {
-            activateSession(session).catch(handleAuthFailure);
-          }, 0);
-        }
-      });
-
-      const { data, error } = await supabaseClient.auth.getSession();
-      if (error) {
-        handleAuthFailure(error);
-      } else if (data.session) {
-        activateSession(data.session).catch(handleAuthFailure);
-      } else {
-        showAuthGate('ใช้ได้เฉพาะอีเมลที่ได้รับเชิญ');
-      }
+      return pendingAppLoad;
     }
 
     let state = loadState();
@@ -2000,7 +1859,7 @@
       showToast('รีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้นแล้ว');
     }
 
-    document.addEventListener('DOMContentLoaded', initializeAuth, { once: true });
+    document.addEventListener('DOMContentLoaded', initializeApp, { once: true });
   </script>
 </body>
 </html>

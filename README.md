@@ -4,9 +4,7 @@ A lightweight trip planner for the family trip to Samaesarn. It runs as a static
 
 ## Supabase setup
 
-- Configure Supabase Auth email links and allow redirects to the GitHub Pages URL.
-- Invite family members and disable public sign-ups.
-- Run this SQL in the Supabase SQL editor to create the shared table, grant the app's required table privileges, and allow invited signed-in family members to read and update the shared trip:
+- No Supabase Auth or email setup is required. Run this SQL in the Supabase SQL editor to create the shared table and allow anonymous visitors to read and update it:
 
   ```sql
   create table if not exists public.trip_state (
@@ -16,24 +14,31 @@ A lightweight trip planner for the family trip to Samaesarn. It runs as a static
   );
 
   alter table public.trip_state enable row level security;
-  grant select, insert, update on public.trip_state to authenticated;
+  grant select, insert, update on public.trip_state to anon, authenticated;
 
-  create policy "Family can read trip state"
-    on public.trip_state for select to authenticated
-    using (true);
+  drop policy if exists "Family can read trip state" on public.trip_state;
+  drop policy if exists "Family can create trip state" on public.trip_state;
+  drop policy if exists "Family can update trip state" on public.trip_state;
+  drop policy if exists "Anyone can read trip state" on public.trip_state;
+  drop policy if exists "Anyone can create trip state" on public.trip_state;
+  drop policy if exists "Anyone can update trip state" on public.trip_state;
 
-  create policy "Family can create trip state"
-    on public.trip_state for insert to authenticated
-    with check (true);
+  create policy "Anyone can read trip state"
+    on public.trip_state for select to anon, authenticated
+    using (id = 'samaesarn-family-trip');
 
-  create policy "Family can update trip state"
-    on public.trip_state for update to authenticated
-    using (true)
-    with check (true);
+  create policy "Anyone can create trip state"
+    on public.trip_state for insert to anon, authenticated
+    with check (id = 'samaesarn-family-trip');
+
+  create policy "Anyone can update trip state"
+    on public.trip_state for update to anon, authenticated
+    using (id = 'samaesarn-family-trip')
+    with check (id = 'samaesarn-family-trip');
   ```
-- The app uses the `samaesarn-family-trip` row. Its first signed-in device seeds the row from its local data if the row is empty.
+- The app uses the `samaesarn-family-trip` row. Its first device seeds the row from its local data if the row is empty.
 - The Supabase publishable key is intended for browser use; never put a `service_role` key in this app.
-- The sign-in form enforces a 60-second resend cooldown to avoid duplicate magic-link emails. Supabase still controls its own email quotas and rate limits.
+- **This intentionally makes the trip data public and editable.** Anyone who can reach the site and its public Supabase key can read, insert, or change the shared trip row. Do not store private information or credentials in it.
 
 The browser keeps a local cache for faster loading, while Supabase is the shared source of truth.
 
