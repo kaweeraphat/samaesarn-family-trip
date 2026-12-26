@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ทริปแสมสาร • บ้านพักรับรองหาดน้ำหนาว (28–30 ธ.ค. 2569)</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      background: #ECEAE4;
+      color: #1E293B;
+      min-height: 100vh;
+    }
+
+    /* Desktop phone frame presentation */
+    @media (min-width: 520px) {
+      body {
+        background: radial-gradient(circle at top left, #F4F1EA 0%, #E7E3DA 55%, #DCE4E6 100%);
+        padding: 18px 16px 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .app-shell {
+        max-width: 440px;
+        width: 100%;
+        min-height: calc(100vh - 76px);
+        max-height: 920px;
+        border-radius: 36px;
+        box-shadow: 0 24px 60px -12px rgba(27, 62, 84, 0.2), 0 0 0 8px rgba(255, 255, 255, 0.72), 0 0 0 9px rgba(27, 62, 84, 0.08);
+        overflow: hidden;
+        position: relative;
+      }
+      .desktop-caption {
+        display: flex;
+      }
+      .app-scroll {
+        height: calc(100vh - 76px);
+        max-height: 920px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .bottom-nav-wrap {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+      }
+      .modal-backdrop {
+        position: absolute;
+      }
+      .toast-wrap {
+        position: absolute;
+      }
+    }
+
+    /* Mobile full-screen */
+    @media (max-width: 519px) {
+      body {
+        background: #FAF9F6;
+      }
+      .desktop-caption {
+        display: none;
+      }
+      .app-shell {
+        width: 100%;
+        min-height: 100vh;
+        background: #FAF9F6;
+      }
+      .app-scroll {
+        min-height: 100vh;
+      }
+      .bottom-nav-wrap {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+      }
+      .modal-backdrop {
+        position: fixed;
+      }
+      .toast-wrap {
+        position: fixed;
+      }
+    }
+
+    /* Subtle scrollbar inside desktop frame */
+    .app-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .app-scroll::-webkit-scrollbar-thumb {
+      background: rgba(27, 62, 84, 0.14);
+      border-radius: 999px;
+    }
+
+    /* Parent mode readability enhancements */
+    .mode-parent {
+      font-size: 16.5px;
+    }
+    .mode-parent .parent-scale-title {
+      font-size: 1.08rem;
+      line-height: 1.45;
+    }
+    .mode-parent .parent-scale-text {
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+    .mode-parent .parent-card-pad {
+      padding: 1.15rem;
+    }
+
+    /* Smooth transitions */
+    .tab-fade {
+      animation: fadeSlide 0.22s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hide scrollbar for horizontal chips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom checkbox tick */
+    .check-btn {
+      transition: all 0.18s ease;
+    }
+    .check-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Safe area for bottom nav */
+    .safe-bottom {
+      padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body>
+  <!-- Desktop Preview Caption -->
+  <div class="desktop-caption items-center gap-2 text-xs text-seaDeep/75 mb-2.5 font-medium tracking-wide">
+    <span class="inline-block w-2 h-2 rounded-full bg-seaMid"></span>
+    <span>ตัวอย่างหน้าจอมือถือ (ทดสอบ UX/UI)</span>
+  </div>
+
+  <!-- App Shell -->
+  <div id="appShell" class="app-shell bg-sand flex flex-col">
+    <!-- Scrollable Content Container -->
+    <div id="appScroll" class="app-scroll flex-1 pb-28">
+      <!-- Sticky Top Header + Mode Switcher -->
+      <header class="sticky top-0 z-30 bg-sand/95 backdrop-blur-md border-b border-sandBeige/30 px-4 pt-3 pb-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-seaDeep text-white shrink-0">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"></path>
+                  <path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"></path>
+                  <path d="M12 3v5"></path>
+                  <path d="M8 7l4-4 4 4"></path>
+                </svg>
+              </span>
+              <h1 class="text-sm font-semibold text-seaDeep truncate">ทริปแสมสาร</h1>
+            </div>
+            <p class="text-[11px] text-muted mt-0.5 truncate">28–30 ธ.ค. 2569 • พ่อ แม่ ลูก</p>
+          </div>
+
+          <!-- Role Switcher: Child (Edit) / Parent (Read) -->
+          <div class="inline-flex p-0.5 rounded-full bg-sandSoft border border-sandBeige/40 shrink-0" role="group" aria-label="สลับโหมดการใช้งาน">
+            <button
+              id="btnModeChild"
+              type="button"
+              onclick="setMode('child')"
+              class="px-2.5 py-1.5 rounded-full text-[11px] font-medium transition-all flex items-center gap-1"
+            >
+              <span>โหมดลูก</span>
+            </button>
+            <button
+              id="btnModeParent"
+              type="button"
+              onclick="setMode('parent')"
+              class="px-2.5 py-1.5 rounded-full text-[11px] font-medium transition-all flex items-center gap-1"
+            >
+              <span>โหมดพ่อแม่</span>
+            </button>
+          </div>
+        </div>
+        <!-- Subtle Mode Hint Banner -->
+        <div id="modeBanner" class="mt-2 px-2.5 py-1 rounded-xl text-[11px] flex items-center justify-between transition-all"></div>
+      </header>
+
+      <!-- Main Dynamic Content -->
+      <main id="mainContent" class="px-4 pt-3.5 pb-6"></main>
+    </div>
+
+    <!-- Bottom Navigation (4 Large Thumb-friendly Tabs) -->
+    <nav class="bottom-nav-wrap z-30 bg-white/95 backdrop-blur-md border-t border-sandBeige/35 shadow-[0_-4px_20px_rgba(27,62,84,0.06)] safe-bottom">
+      <div class="grid grid-cols-4 gap-1 px-2 pt-1.5">
+        <button type="button" onclick="setTab('itinerary')" data-tab="itinerary" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all">
+          <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span class="text-[11px] font-medium">แผนเที่ยว</span>
+        </button>
+
+        <button type="button" onclick="setTab('prep')" data-tab="prep" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all">
+          <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span class="text-[11px] font-medium">ปิ้งย่าง/ของ</span>
+        </button>
+
+        <button type="button" onclick="setTab('budget')" data-tab="budget" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all">
+          <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+            <circle cx="16.5" cy="14.5" r="1"></circle>
+          </svg>
+          <span class="text-[11px] font-medium">บัญชีทริป</span>
+        </button>
+
+        <button type="button" onclick="setTab('info')" data-tab="info" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all">
+          <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span class="text-[11px] font-medium">ข้อมูลสำคัญ</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Reusable Modal / Drawer -->
+    <div id="modalRoot" class="modal-backdrop inset-0 z-50 hidden items-end justify-center bg-seaDeep/40 backdrop-blur-[2px]">
+      <div id="modalCard" class="w-full max-w-[440px] bg-white rounded-t-3xl shadow-2xl max-h-[86%] flex flex-col overflow-hidden">
+        <div class="flex items-center justify-between px-5 pt-4 pb-3 border-b border-sandSoft">
+          <h3 id="modalTitle" class="text-base font-semibold text-seaDeep">แก้ไขข้อมูล</h3>
+          <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-sandSoft text-seaDeep flex items-center justify-center hover:bg-sandBeige/30 transition-colors" aria-label="ปิด">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <div id="modalBody" class="px-5 py-4 overflow-y-auto flex-1"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastWrap" class="toast-wrap top-20 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-200 w-[90%] max-w-[360px]">
+      <div id="toastMsg" class="bg-seaDeep text-white text-xs font-medium px-4 py-2.5 rounded-2xl shadow-lg text-center"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // Storage & Default Data (Zero fake phone numbers / booking IDs / hours)
+    // =========================================================================
+    const STORAGE_KEY = 'samaesarn_family_trip_2569_v1';
+
+    const STATUS_OPTIONS = [
+      'ยืนยันแล้ว',
+      'รอเช็ก',
+      'รอรายละเอียด',
+      'รอเลือกร้าน',
+      'ยังว่าง',
+      'เสร็จแล้ว'
+    ];
+
+    const DAY2_IDEAS = [
+      { title: 'วิหารหลวงพ่อดำ (ชมวิวอ่าว)', category: 'ชมวิว/ไหว้พระ', mapsQuery: 'วิหารหลวงพ่อดำ แสมสาร สัตหีบ', note: 'แวะชมวิวอ่าวแสมสารมุมสูงและสักการะ' },
+      { title: 'Curve Beach Cafe', category: 'คาเฟ่', mapsQuery: 'Curve Beach Cafe สัตหีบ', note: 'คาเฟ่ริมหาดบรรยากาศสบายๆ (เช็กเวลาเปิดก่อนแวะ)' },
+      { title: 'ปาลิณ คาเฟ่แอนด์อีทเทอร์รี่', category: 'คาเฟ่/อาหาร', mapsQuery: 'ปาลิณ คาเฟ่แอนด์อีทเทอร์รี่ แสมสาร', note: 'ร้านอาหารและคาเฟ่ใกล้โซนท่าเรือเขาหมาจอ' },
+      { title: 'Samaesan Marina', category: 'อาหาร/คาเฟ่', mapsQuery: 'Samaesan Marina สัตหีบ', note: 'ร้านอาหารและจุดชมวิวทะเลโซนแสมสาร' },
+      { title: 'พิพิธภัณฑ์ธรรมชาติวิทยาเกาะและทะเลไทย', category: 'เรียนรู้/ชมวิว', mapsQuery: 'พิพิธภัณฑ์ธรรมชาติวิทยาเกาะและทะเลไทย เขาหมาจอ', note: 'เข้าชมบนฝั่งโซนเขาหมาจอ (เช็กสิทธิ์ใช้ตั๋วเรือและเวลาเปิด)' }
+    ];
+
+    const EXPENSE_CATEGORIES = [
+      'ที่พัก',
+      'เดินทาง',
+      'เรือ-ดำน้ำ',
+      'ของสด-ปิ้งย่าง',
+      'ร้านอาหาร-คาเฟ่',
+      'อื่นๆ'
+    ];
+
+    const KITCHEN_STATUSES = ['รอเช็ก', 'ที่พักมีให้', 'ต้องเอาไปเอง'];
+
+    function getDefaultData() {
+      return {
+        ui: {
+          mode: 'child', // 'child' | 'parent'
+          activeTab: 'itinerary',
+          activeDay: 1,
+          activePrepTab: 'bbq' // 'bbq' | 'kitchen' | 'packing'
+        },
+        tripInfo: {
+          name: 'บ้านพักรับรองหาดน้ำหนาว',
+          phone: '',
+          bookingRef: '',
+          checkInOut: 'เช็กอิน 12:00 น. (28 ธ.ค.) • เช็กเอาต์: รอเช็กเวลาจริงกับที่พัก',
+          militaryRules: 'เตรียมบัตรประชาชนตัวจริงทั้ง 3 คนสำหรับแลกบัตรผ่านด่านเขตทหาร (แนะนำโทรสอบถามเวลาเปิด-ปิดด่านกลางคืนและกฎการใช้เตาปิ้งย่างล่วงหน้า)',
+          parking: 'ยังไม่ระบุ — กดแก้ไขเพื่อใส่จุดจอดรถ',
+          mapsQuery: 'บ้านพักรับรองหาดน้ำหนาว สัตหีบ',
+          contacts: [
+            { id: 'c1', label: 'ท่าเรือเขาหมาจอ / เกาะแสมสาร', name: 'จุดขายตั๋วและสอบถามรอบเรือ', phone: '' },
+            { id: 'c2', label: 'ผู้ให้บริการทริป Speed Boat', name: 'ทริปดำน้ำเช้า 29 ธ.ค. 06:30 น.', phone: '' },
+            { id: 'c3', label: 'ลูก / คนขับหลัก', name: 'เบอร์ติดต่อฉุกเฉินประจำทริป', phone: '' }
+          ]
+        },
+        itinerary: [
+          // Day 1: 28 Dec 2569 (Mon)
+          {
+            id: 'it1', day: 1, time: '10:00 น.',
+            title: 'ประชุมออนไลน์ที่จุดพักรถ (Resting Area) ฝั่งตะวันออก',
+            category: 'งาน/แวะพัก',
+            note: 'เตรียมอุปกรณ์ประชุม/เช็กสัญญาณเน็ตก่อนถึงจุดพัก',
+            status: 'ยืนยันแล้ว',
+            mapsQuery: 'จุดพักรถมอเตอร์เวย์ ฝั่งตะวันออก ขาออก'
+          },
+          {
+            id: 'it2', day: 1, time: '12:00 น.',
+            title: 'ถึงบ้านพักรับรองหาดน้ำหนาว (เช็กอิน & เก็บของ)',
+            category: 'ที่พัก',
+            note: 'เตรียมบัตรประชาชนตัวจริงทั้ง 3 คนสำหรับผ่านด่านเขตทหาร',
+            status: 'ยืนยันแล้ว',
+            mapsQuery: 'บ้านพักรับรองหาดน้ำหนาว สัตหีบ'
+          },
+          {
+            id: 'it3', day: 1, time: '13:00 น.',
+            title: 'เดินทางไปเกาะแสมสาร (ท่าเรือเขาหมาจอ)',
+            category: 'กิจกรรม',
+            note: '⚠️ เตือนเช็กรอบเรือช่วงบ่ายและเงื่อนไขจองตั๋ว (เวลา 12:00–13:00 น. ค่อนข้างกระชั้น)',
+            status: 'รอเช็ก',
+            mapsQuery: 'ท่าเรือเขาหมาจอ เกาะแสมสาร'
+          },
+          {
+            id: 'it4', day: 1, time: 'ช่วงเย็น',
+            title: 'แวะตลาดแสมสาร ซื้อของสดเตรียมปิ้งย่าง',
+            category: 'อาหาร',
+            note: 'หลังกลับจากเกาะ • เตรียมเงินสดย่อยสำหรับตลาดสด',
+            status: 'ยืนยันแล้ว',
+            mapsQuery: 'ตลาดแสมสาร สัตหีบ'
+          },
+          {
+            id: 'it5', day: 1, time: 'มื้อค่ำ',
+            title: 'ปิ้งย่างซีฟู้ด & เนื้อที่บ้านพักรับรองหาดน้ำหนาว',
+            category: 'อาหาร',
+            note: 'เตรียมของสดและอุปกรณ์จากแท็บ ปิ้งย่าง/ของ',
+            status: 'ยืนยันแล้ว',
+            mapsQuery: 'บ้านพักรับรองหาดน้ำหนาว สัตหีบ'
+          },
+
+          // Day 2: 29 Dec 2569 (Tue)
+          {
+            id: 'it6', day: 2, time: '06:30 น.',
+            title: 'ออกเดินทางทริปดำน้ำ Speed Boat',
+            category: 'กิจกรรมเช้า',
+            note: 'รอใส่ชื่อเรือ/จุดนัดขึ้นเรือ/เบอร์ติดต่อ',
+            status: 'รอรายละเอียด',
+            mapsQuery: 'ท่าเรือแสมสาร สัตหีบ'
+          },
+          {
+            id: 'it7', day: 2, time: '09:00 น.',
+            title: 'กลับเข้าฝั่ง & ไปพักผ่อนที่หาดน้ำใส',
+            category: 'ชายหาด',
+            note: 'พกเสื้อผ้าเปลี่ยนและครีมกันแดด',
+            status: 'ยืนยันแล้ว',
+            mapsQuery: 'หาดน้ำใส แสมสาร สัตหีบ'
+          },
+          {
+            id: 'it8', day: 2, time: 'บ่าย–เย็น',
+            title: 'ช่วงเวลาว่าง (ยืดหยุ่น)',
+            category: 'ยืดหยุ่น',
+            note: 'เลือกเพิ่มที่เที่ยวหรือร้านอาหารจากตัวเลือกด้านล่างได้',
+            status: 'ยังว่าง',
+            mapsQuery: 'แสมสาร สัตหีบ'
+          },
+
+          // Day 3: 30 Dec 2569 (Wed)
+          {
+            id: 'it9', day: 3, time: 'ช่วงเช้า',
+            title: 'ทานมื้อเช้า & เช็กเอาต์บ้านพักรับรองหาดน้ำหนาว',
+            category: 'ที่พัก',
+            note: 'เช็กเวลาเช็กเอาต์จริงกับที่พักอีกครั้ง',
+            status: 'รอเช็ก',
+            mapsQuery: 'บ้านพักรับรองหาดน้ำหนาว สัตหีบ'
+          },
+          {
+            id: 'it10', day: 3, time: '10:00 น.',
+            title: 'ออกเดินทางกลับ',
+            category: 'เดินทาง',
+            note: 'เช็กสัมภาระและเก็บขยะก่อนคืนกุญแจ',
+            status: 'ยืนยันแล้ว',
+            mapsQuery: ''
+          },
+          {
+            id: 'it11', day: 3, time: 'มื้อเที่ยง',
+            title: 'แวะหาร้านอาหารแถวบางแสน (ยืดหยุ่น)',
+            category: 'อาหาร',
+            note: 'รอเลือกร้านและปักหมุด',
+            status: 'รอเลือกร้าน',
+            mapsQuery: 'ร้านอาหารบางแสน ชลบุรี'
+          }
+        ],
+        bbqItems: [
+          { id: 'b1', category: 'ซีฟู้ด', name: 'กุ้งสด', buyAt: 'ตลาดแสมสาร', checked: false },
+          { id: 'b2', category: 'ซีฟู้ด', name: 'ปลาหมึกสด', buyAt: 'ตลาดแสมสาร', checked: false },
+          { id: 'b3', category: 'ซีฟู้ด', name: 'หอย / ปู (ตามชอบ)', buyAt: 'ตลาดแสมสาร', checked: false },
+          { id: 'b4', category: 'เนื้อสัตว์', name: 'เนื้อวัวสำหรับย่าง', buyAt: 'ขนจากบ้าน', checked: false },
+          { id: 'b5', category: 'เนื้อสัตว์', name: 'หมูหมัก / ไส้กรอก', buyAt: 'ขนจากบ้าน', checked: false },
+          { id: 'b6', category: 'ผัก-น้ำจิ้ม-เครื่องปรุง', name: 'น้ำจิ้มซีฟู้ด', buyAt: 'ตลาดแสมสาร', checked: false },
+          { id: 'b7', category: 'ผัก-น้ำจิ้ม-เครื่องปรุง', name: 'เนย / กระเทียม', buyAt: 'ขนจากบ้าน', checked: false },
+          { id: 'b8', category: 'ผัก-น้ำจิ้ม-เครื่องปรุง', name: 'เกลือ / พริกไทย', buyAt: 'ขนจากบ้าน', checked: false },
+          { id: 'b9', category: 'ผัก-น้ำจิ้ม-เครื่องปรุง', name: 'ผักเคียง (ผักกาดหอม/พริก/มะนาว)', buyAt: 'ตลาดแสมสาร', checked: false },
+          { id: 'b10', category: 'น้ำแข็ง & เครื่องดื่ม', name: 'น้ำแข็ง + น้ำดื่ม + เครื่องดื่ม', buyAt: 'ตลาดแสมสาร', checked: false },
+          { id: 'b11', category: 'ของใช้ปิ้งย่าง', name: 'ถ่าน + ที่จุดไฟ', buyAt: 'ขนจากบ้าน', checked: false },
+          { id: 'b12', category: 'ของใช้ปิ้งย่าง', name: 'กระดาษฟอยล์ + ตะแกรง / ที่คีบ', buyAt: 'ขนจากบ้าน', checked: false }
+        ],
+        kitchenItems: [
+          { id: 'k1', name: 'เตาปิ้งย่าง', status: 'รอเช็ก' },
+          { id: 'k2', name: 'กระทะ / หม้อ', status: 'รอเช็ก' },
+          { id: 'k3', name: 'มีด / เขียง / กรรไกร', status: 'รอเช็ก' },
+          { id: 'k4', name: 'จาน / ชาม / ช้อน / แก้ว', status: 'รอเช็ก' },
+          { id: 'k5', name: 'กระติกน้ำแข็ง', status: 'รอเช็ก' },
+          { id: 'k6', name: 'น้ำยา + ฟองน้ำล้างจาน', status: 'รอเช็ก' },
+          { id: 'k7', name: 'ถุงขยะดำ', status: 'ต้องเอาไปเอง' },
+          { id: 'k8', name: 'กระดาษทิชชู / ทิชชูเปียก', status: 'ต้องเอาไปเอง' }
+        ],
+        packingItems: [
+          { id: 'p1', name: 'บัตรประชาชนตัวจริงทั้ง 3 คน (ผ่านด่านเขตทหาร)', checked: false },
+          { id: 'p2', name: 'เงินสดย่อย (ตลาดแสมสาร / ค่าตั๋วเรือ)', checked: false },
+          { id: 'p3', name: 'โน้ตบุ๊ก / หูฟัง / สายชาร์จ (ประชุม 28 ธ.ค.)', checked: false },
+          { id: 'p4', name: 'ชุดดำน้ำ / ผ้าเช็ดตัว / ชุดเปลี่ยน', checked: false },
+          { id: 'p5', name: 'ครีมกันแดด / หมวก / แว่นกันแดด', checked: false },
+          { id: 'p6', name: 'ยากันยุง / ยาประจำตัว', checked: false },
+          { id: 'p7', name: 'ถุงกันน้ำมือถือ', checked: false },
+          { id: 'p8', name: 'พัดลมเล็ก (เผื่อช่วงกลางวันอากาศร้อน)', checked: false }
+        ],
+        budgetTotal: 15000,
+        expenses: [
+          {
+            id: 'e_sample_1',
+            title: 'มัดจำบ้านพักรับรองหาดน้ำหนาว',
+            amount: 3000,
+            category: 'ที่พัก',
+            method: 'โอน',
+            payer: 'ลูก',
+            note: 'ยอดจำลองเพื่อดูตัวอย่างการคำนวณ',
+            isSample: true
+          },
+          {
+            id: 'e_sample_2',
+            title: 'ซื้อซีฟู้ดตลาดแสมสาร (ปิ้งย่าง)',
+            amount: 1800,
+            category: 'ของสด-ปิ้งย่าง',
+            method: 'เงินสด',
+            payer: 'แม่',
+            note: 'ยอดจำลองสำหรับเทสต์แยกเงินสด',
+            isSample: true
+          },
+          {
+            id: 'e_sample_3',
+            title: 'ค่าน้ำมัน & ทางด่วนขาไป',
+            amount: 1200,
+            category: 'เดินทาง',
+            method: 'โอน',
+            payer: 'พ่อ',
+            note: 'ยอดจำลองสำหรับเทสต์สรุปรายคน',
+            isSample: true
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultData();
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return getDefaultData();
+        return { ...getDefaultData(), ...parsed, ui: { ...getDefaultData().ui, ...(parsed.ui || {}) } };
+      } catch (err) {
+        return getDefaultData();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        showToast('บันทึกข้อมูลไม่สำเร็จ (พื้นที่เบราว์เซอร์เต็มหรือถูกปิดกั้น)');
+      }
+    }
+
+    let state = loadState();
+    let toastTimer = null;
+
+    // =========================================================================
+    // Helpers
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function mapsUrl(query) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    function formatBaht(num) {
+      const val = Number(num) || 0;
+      return val.toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    }
+
+    function showToast(message) {
+      const wrap = document.getElementById('toastWrap');
+      const msg = document.getElementById('toastMsg');
+      if (!wrap || !msg) return;
+      msg.textContent = message;
+      wrap.classList.remove('opacity-0', '-translate-y-1');
+      wrap.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        wrap.classList.add('opacity-0', '-translate-y-1');
+        wrap.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function getStatusBadgeClass(status) {
+      switch (status) {
+        case 'ยืนยันแล้ว':
+        case 'เสร็จแล้ว':
+          return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        case 'รอเช็ก':
+          return 'bg-amber-50 text-amber-800 border-amber-200';
+        case 'รอรายละเอียด':
+          return 'bg-sky-50 text-sky-800 border-sky-200';
+        case 'รอเลือกร้าน':
+          return 'bg-purple-50 text-purple-700 border-purple-200';
+        case 'ยังว่าง':
+        default:
+          return 'bg-stone-100 text-stone-600 border-stone-200';
+      }
+    }
+
+    function getKitchenBadgeClass(status) {
+      if (status === 'ที่พักมีให้') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (status === 'ต้องเอาไปเอง') return 'bg-rose-50 text-rose-700 border-rose-200';
+      return 'bg-amber-50 text-amber-800 border-amber-200';
+    }
+
+    function genId(prefix) {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    // =========================================================================
+    // Modal Helpers
+    // =========================================================================
+    function openModal(title, htmlContent) {
+      const root = document.getElementById('modalRoot');
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = htmlContent;
+      root.classList.remove('hidden');
+      root.classList.add('flex');
+    }
+
+    function closeModal() {
+      const root = document.getElementById('modalRoot');
+      root.classList.add('hidden');
+      root.classList.remove('flex');
+    }
+
+    document.getElementById('modalRoot').addEventListener('click', (e) => {
+      if (e.target.id === 'modalRoot') closeModal();
+    });
+
+    // =========================================================================
+    // Mode & Navigation
+    // =========================================================================
+    function setMode(mode) {
+      state.ui.mode = mode;
+      saveState();
+      render();
+      showToast(mode === 'parent' ? 'สลับเป็นโหมดพ่อแม่ (อ่านง่าย)' : 'สลับเป็นโหมดลูก (แก้ไขได้)');
+    }
+
+    function setTab(tab) {
+      state.ui.activeTab = tab;
+      saveState();
+      render();
+      const scroller = document.getElementById('appScroll');
+      if (scroller) scroller.scrollTop = 0;
+    }
+
+    function setDay(day) {
+      state.ui.activeDay = day;
+      saveState();
+      render();
+    }
+
+    function setPrepTab(subTab) {
+      state.ui.activePrepTab = subTab;
+      saveState();
+      render();
+    }
+
+    // =========================================================================
+    // Render Orchestrator
+    // =========================================================================
+    function render() {
+      const isParent = state.ui.mode === 'parent';
+      const shell = document.getElementById('appShell');
+      shell.classList.toggle('mode-parent', isParent);
+
+      // Update Mode Switcher buttons
+      const btnChild = document.getElementById('btnModeChild');
+      const btnParent = document.getElementById('btnModeParent');
+      if (isParent) {
+        btnParent.className = 'px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-seaDeep text-white shadow-sm transition-all';
+        btnChild.className = 'px-2.5 py-1.5 rounded-full text-[11px] font-medium text-muted hover:text-seaDeep transition-all';
+      } else {
+        btnChild.className = 'px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-seaDeep text-white shadow-sm transition-all';
+        btnParent.className = 'px-2.5 py-1.5 rounded-full text-[11px] font-medium text-muted hover:text-seaDeep transition-all';
+      }
+
+      // Mode Banner
+      const banner = document.getElementById('modeBanner');
+      if (isParent) {
+        banner.className = 'mt-2 px-3 py-1.5 rounded-xl text-[12px] flex items-center justify-between bg-seaLight text-seaDeep border border-seaMid/20';
+        banner.innerHTML = '<span>โหมดพ่อแม่: ปรับตัวอักษรใหญ่และซ่อนปุ่มแก้ไขแล้ว</span><span class="font-semibold">อ่านง่าย</span>';
+      } else {
+        banner.className = 'mt-2 px-3 py-1 rounded-xl text-[11px] flex items-center justify-between bg-sandSoft text-muted border border-sandBeige/30';
+        banner.innerHTML = '<span>โหมดลูก: เพิ่ม/แก้ไข/ลบ และติ๊กเช็กลิสต์ได้</span><span class="text-seaDeep font-medium">บันทึกอัตโนมัติ</span>';
+      }
+
+      // Bottom Nav Active Styling
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.dataset.tab === state.ui.activeTab;
+        if (active) {
+          btn.className = 'nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all bg-seaLight text-seaDeep font-semibold';
+        } else {
+          btn.className = 'nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all text-muted hover:text-seaDeep hover:bg-sandSoft/70';
+        }
+      });
+
+      // Render active tab
+      const main = document.getElementById('mainContent');
+      if (state.ui.activeTab === 'itinerary') {
+        main.innerHTML = renderItineraryTab(isParent);
+      } else if (state.ui.activeTab === 'prep') {
+        main.innerHTML = renderPrepTab(isParent);
+      } else if (state.ui.activeTab === 'budget') {
+        main.innerHTML = renderBudgetTab(isParent);
+      } else {
+        main.innerHTML = renderInfoTab(isParent);
+      }
+    }
+
+    // =========================================================================
+    // TAB 1: ITINERARY (แผนเที่ยว)
+    // =========================================================================
+    function renderItineraryTab(isParent) {
+      const dayLabels = [
+        { day: 1, title: 'วันแรก', sub: '28 ธ.ค. (จ.)' },
+        { day: 2, title: 'วันที่ 2', sub: '29 ธ.ค. (อ.)' },
+        { day: 3, title: 'วันที่ 3', sub: '30 ธ.ค. (พ.)' }
+      ];
+      const activeDay = state.ui.activeDay;
+      const items = state.itinerary.filter((i) => i.day === activeDay);
+      const dayObj = dayLabels.find((d) => d.day === activeDay);
+
+      const hasPhone = Boolean((state.tripInfo.phone || '').trim());
+
+      return `
+        <div class="tab-fade space-y-3.5">
+          <!-- Trip Summary Hero Card -->
+          <section class="rounded-3xl bg-gradient-to-br from-seaDeep via-[#214B65] to-seaMid text-white p-4 shadow-soft relative overflow-hidden">
+            <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/10"></div>
+            <div class="absolute right-4 bottom-2 w-14 h-14 rounded-full bg-sandBeige/20"></div>
+            <p class="text-[11px] uppercase tracking-wider text-white/75 font-medium">ทริปครอบครัว • แสมสาร</p>
+            <h2 class="text-lg font-semibold mt-0.5 leading-snug">บ้านพักรับรองหาดน้ำหนาว</h2>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-xs text-white/90">
+              <span>28–30 ธ.ค. 2569 (3 วัน 2 คืน)</span>
+              <span class="opacity-50">•</span>
+              <span>พ่อ • แม่ • ลูก</span>
+            </div>
+            ${isParent ? `
+              <div class="mt-3.5 flex gap-2">
+                ${hasPhone ? `
+                  <a href="tel:${escapeHtml(state.tripInfo.phone.trim())}" class="flex-1 bg-white text-seaDeep text-sm font-semibold py-2.5 px-3 rounded-2xl text-center shadow-sm active:scale-[0.98] transition-transform">
+                    โทรติดต่อที่พัก
+                  </a>
+                ` : `
+                  <button type="button" onclick="setTab('info')" class="flex-1 bg-white/15 border border-white/25 text-white text-sm font-medium py-2.5 px-3 rounded-2xl text-center">
+                    ดูข้อมูลที่พัก & เบอร์
+                  </button>
+                `}
+                <a href="${mapsUrl(state.tripInfo.mapsQuery)}" target="_blank" rel="noopener" class="flex-1 bg-sandBeige text-seaDeep text-sm font-semibold py-2.5 px-3 rounded-2xl text-center shadow-sm active:scale-[0.98] transition-transform">
+                  เปิดแผนที่ที่พัก
+                </a>
+              </div>
+            ` : ''}
+          </section>
+
+          <!-- Day Switcher Pills -->
+          <div class="grid grid-cols-3 gap-2">
+            ${dayLabels.map((d) => {
+              const active = d.day === activeDay;
+              return `
+                <button type="button" onclick="setDay(${d.day})" class="py-2.5 px-2 rounded-2xl border text-center transition-all ${
+                  active
+                    ? 'bg-seaDeep text-white border-seaDeep shadow-sm'
+                    : 'bg-white text-seaDeep border-sandBeige/40 hover:bg-sandSoft'
+                }">
+                  <div class="text-xs font-semibold">${d.title}</div>
+                  <div class="text-[11px] mt-0.5 ${active ? 'text-white/85' : 'text-muted'}">${d.sub}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Day Section Header -->
+          <div class="flex items-center justify-between pt-1">
+            <div>
+              <h3 class="text-sm font-semibold text-seaDeep">ตาราง${dayObj.title} • ${dayObj.sub}</h3>
+              <p class="text-[11px] text-muted">${items.length} กิจกรรม</p>
+            </div>
+            ${!isParent ? `
+              <button type="button" onclick="openItineraryModal(null)" class="inline-flex items-center gap-1 bg-seaDeep text-white text-xs font-medium px-3.5 py-2 rounded-full shadow-sm active:scale-95 transition-transform">
+                <span>+ เพิ่มกิจกรรม</span>
+              </button>
+            ` : ''}
+          </div>
+
+          <!-- Timeline Cards -->
+          <div class="space-y-3">
+            ${items.length === 0 ? `
+              <div class="bg-white rounded-3xl p-6 text-center border border-sandBeige/30 text-sm text-muted">
+                ยังไม่มีกิจกรรมในวันนี้
+              </div>
+            ` : items.map((item) => {
+              const isWarning = (item.note || '').includes('⚠️');
+              return `
+                <article class="bg-white rounded-3xl border ${isWarning ? 'border-amber-300/90' : 'border-sandBeige/35'} shadow-card parent-card-pad p-4 relative">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-sm font-bold text-seaDeep bg-seaLight px-2.5 py-1 rounded-xl">${escapeHtml(item.time)}</span>
+                      <span class="text-[11px] text-muted bg-sandSoft px-2 py-0.5 rounded-lg">${escapeHtml(item.category)}</span>
+                    </div>
+                    <span class="text-[11px] font-medium px-2.5 py-1 rounded-full border shrink-0 ${getStatusBadgeClass(item.status)}">
+                      ${escapeHtml(item.status)}
+                    </span>
+                  </div>
+
+                  <h4 class="parent-scale-title font-semibold text-ink mt-2.5 leading-snug">
+                    ${escapeHtml(item.title)}
+                  </h4>
+
+                  ${item.note ? `
+                    <p class="parent-scale-text text-xs mt-1.5 leading-relaxed ${isWarning ? 'text-amber-800 bg-amber-50/90 border border-amber-200/70 rounded-xl px-2.5 py-2' : 'text-muted'}">
+                      ${escapeHtml(item.note)}
+                    </p>
+                  ` : ''}
+
+                  <div class="mt-3 flex flex-wrap items-center gap-2">
+                    ${item.mapsQuery ? `
+                      <a href="${mapsUrl(item.mapsQuery)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-medium text-seaDeep bg-sandSoft hover:bg-seaLight px-3 py-2 rounded-xl transition-colors">
+                        <svg class="w-3.5 h-3.5 text-seaMid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                          <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <span>เปิดแผนที่</span>
+                      </a>
+                    ` : ''}
+
+                    ${!isParent ? `
+                      <button type="button" onclick="cycleItineraryStatus('${item.id}')" class="text-[11px] font-medium text-seaMid bg-seaLight/70 hover:bg-seaLight px-2.5 py-2 rounded-xl transition-colors">
+                        เปลี่ยนสถานะ
+                      </button>
+                      <div class="ml-auto flex items-center gap-1">
+                        <button type="button" onclick="openItineraryModal('${item.id}')" class="text-[11px] font-medium text-muted hover:text-seaDeep px-2.5 py-2 rounded-xl hover:bg-sandSoft transition-colors">
+                          แก้ไข
+                        </button>
+                        <button type="button" onclick="deleteItinerary('${item.id}')" class="text-[11px] font-medium text-rose-600 hover:bg-rose-50 px-2 py-2 rounded-xl transition-colors">
+                          ลบ
+                        </button>
+                      </div>
+                    ` : ''}
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Day 2 Idea Chips (Child Mode only) -->
+          ${!isParent && activeDay === 2 ? `
+            <section class="bg-sandSoft/80 rounded-3xl border border-sandBeige/40 p-4 mt-2">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="text-xs font-semibold text-seaDeep">+ กดเพิ่มไอเดียลงตารางวันที่ 2</h4>
+                <span class="text-[11px] text-muted">แตะครั้งเดียวเพิ่มได้เลย</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${DAY2_IDEAS.map((idea, idx) => `
+                  <button type="button" onclick="addDay2Idea(${idx})" class="text-left text-xs font-medium bg-white border border-sandBeige/50 text-seaDeep hover:bg-seaLight hover:border-seaMid/40 px-3 py-2 rounded-2xl shadow-sm active:scale-[0.97] transition-all">
+                    + ${escapeHtml(idea.title)}
+                  </button>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function cycleItineraryStatus(id) {
+      const item = state.itinerary.find((i) => i.id === id);
+      if (!item) return;
+      const idx = STATUS_OPTIONS.indexOf(item.status);
+      item.status = STATUS_OPTIONS[(idx + 1) % STATUS_OPTIONS.length];
+      saveState();
+      render();
+      showToast(`เปลี่ยนสถานะเป็น "${item.status}"`);
+    }
+
+    function addDay2Idea(idx) {
+      const idea = DAY2_IDEAS[idx];
+      if (!idea) return;
+      state.itinerary.push({
+        id: genId('it'),
+        day: 2,
+        time: 'ช่วงบ่าย',
+        title: idea.title,
+        category: idea.category,
+        note: idea.note,
+        status: 'รอเช็ก',
+        mapsQuery: idea.mapsQuery
+      });
+      saveState();
+      render();
+      showToast(`เพิ่ม "${idea.title}" ลงวันที่ 2 แล้ว`);
+    }
+
+    function deleteItinerary(id) {
+      state.itinerary = state.itinerary.filter((i) => i.id !== id);
+      saveState();
+      render();
+      showToast('ลบกิจกรรมแล้ว');
+    }
+
+    function openItineraryModal(id) {
+      const existing = id ? state.itinerary.find((i) => i.id === id) : null;
+      const dayVal = existing ? existing.day : state.ui.activeDay;
+      const statusVal = existing ? existing.status : 'รอเช็ก';
+
+      openModal(existing ? 'แก้ไขกิจกรรม' : 'เพิ่มกิจกรรมใหม่', `
+        <form id="itineraryForm" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-medium text-seaDeep mb-1">วัน</label>
+              <select name="day" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep">
+                <option value="1" ${dayVal === 1 ? 'selected' : ''}>วันแรก 28 ธ.ค.</option>
+                <option value="2" ${dayVal === 2 ? 'selected' : ''}>วันที่ 2 29 ธ.ค.</option>
+                <option value="3" ${dayVal === 3 ? 'selected' : ''}>วันที่ 3 30 ธ.ค.</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-seaDeep mb-1">เวลา</label>
+              <input name="time" type="text" required placeholder="เช่น 14:30 น." value="${escapeHtml(existing ? existing.time : '')}" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-seaDeep mb-1">ชื่อกิจกรรม / สถานที่</label>
+            <input name="title" type="text" required placeholder="เช่น แวะชมวิวอ่าวแสมสาร" value="${escapeHtml(existing ? existing.title : '')}" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-medium text-seaDeep mb-1">หมวดหมู่</label>
+              <input name="category" type="text" placeholder="เช่น อาหาร / คาเฟ่" value="${escapeHtml(existing ? existing.category : 'กิจกรรม')}" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-seaDeep mb-1">สถานะ</label>
+              <select name="status" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep">
+                ${STATUS_OPTIONS.map((st) => `<option value="${st}" ${st === statusVal ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-seaDeep mb-1">คำค้นสำหรับปุ่มแผนที่ (ไม่บังคับ)</label>
+            <input name="mapsQuery" type="text" placeholder="เช่น Curve Beach Cafe สัตหีบ" value="${escapeHtml(existing ? existing.mapsQuery : '')}" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-seaDeep mb-1">หมายเหตุ</label>
+            <textarea name="note" rows="2" placeholder="รายละเอียดเพิ่มเติม..." class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep">${escapeHtml(existing ? existing.note : '')}</textarea>
+          </div>
+
+          <div class="pt-2 flex gap-2">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-2xl bg-sandSoft text-seaDeep text-sm font-medium">ยกเลิก</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-seaDeep text-white text-sm font-semibold shadow-sm">${existing ? 'บันทึกการแก้ไข' : 'เพิ่มกิจกรรม'}</button>
+          </div>
+        </form>
+      `);
+
+      document.getElementById('itineraryForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const payload = {
+          id: existing ? existing.id : genId('it'),
+          day: Number(fd.get('day')) || 1,
+          time: String(fd.get('time')).trim(),
+          title: String(fd.get('title')).trim(),
+          category: String(fd.get('category')).trim() || 'กิจกรรม',
+          status: String(fd.get('status')),
+          mapsQuery: String(fd.get('mapsQuery')).trim(),
+          note: String(fd.get('note')).trim()
+        };
+        if (existing) {
+          const idx = state.itinerary.findIndex((i) => i.id === existing.id);
+          if (idx >= 0) state.itinerary[idx] = payload;
+        } else {
+          state.itinerary.push(payload);
+        }
+        state.ui.activeDay = payload.day;
+        saveState();
+        closeModal();
+        render();
+        showToast(existing ? 'อัปเดตกิจกรรมแล้ว' : 'เพิ่มกิจกรรมใหม่แล้ว');
+      });
+    }
+
+    // =========================================================================
+    // TAB 2: PREP & BBQ (ปิ้งย่าง & เตรียมของ)
+    // =========================================================================
+    function renderPrepTab(isParent) {
+      const sub = state.ui.activePrepTab;
+      return `
+        <div class="tab-fade space-y-3.5">
+          <!-- Segmented Control -->
+          <div class="grid grid-cols-3 gap-1 p-1 bg-sandSoft rounded-2xl border border-sandBeige/35">
+            <button type="button" onclick="setPrepTab('bbq')" class="py-2 px-1.5 rounded-xl text-xs font-medium transition-all ${sub === 'bbq' ? 'bg-white text-seaDeep shadow-sm font-semibold' : 'text-muted'}">
+              ของสดปิ้งย่าง
+            </button>
+            <button type="button" onclick="setPrepTab('kitchen')" class="py-2 px-1.5 rounded-xl text-xs font-medium transition-all ${sub === 'kitchen' ? 'bg-white text-seaDeep shadow-sm font-semibold' : 'text-muted'}">
+              อุปกรณ์ครัว
+            </button>
+            <button type="button" onclick="setPrepTab('packing')" class="py-2 px-1.5 rounded-xl text-xs font-medium transition-all ${sub === 'packing' ? 'bg-white text-seaDeep shadow-sm font-semibold' : 'text-muted'}">
+              กระเป๋า/เอกสาร
+            </button>
+          </div>
+
+          ${sub === 'bbq' ? renderBbqSection(isParent) : ''}
+          ${sub === 'kitchen' ? renderKitchenSection(isParent) : ''}
+          ${sub === 'packing' ? renderPackingSection(isParent) : ''}
+        </div>
+      `;
+    }
+
+    function renderBbqSection(isParent) {
+      const total = state.bbqItems.length;
+      const done = state.bbqItems.filter((i) => i.checked).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      const categories = [...new Set(state.bbqItems.map((i) => i.category))];
+
+      return `
+        <!-- Progress Card -->
+        <div class="bg-white rounded-3xl p-4 shadow-card border border-sandBeige/35">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm font-semibold text-seaDeep">ความคืบหน้าเตรียมของปิ้งย่าง</span>
+            <span class="text-xs font-semibold text-seaMid">ซื้อแล้ว ${done}/${total} รายการ</span>
+          </div>
+          <div class="w-full h-2.5 bg-sandSoft rounded-full overflow-hidden">
+            <div class="h-full bg-seaMid rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+        </div>
+
+        ${!isParent ? `
+          <form onsubmit="addBbqItem(event)" class="bg-white rounded-3xl p-3.5 shadow-card border border-sandBeige/35 space-y-2.5">
+            <div class="flex gap-2">
+              <input id="bbqNameInput" type="text" required placeholder="เพิ่มรายการ เช่น หอยเชลล์, ข้าวโพด..." class="flex-1 rounded-xl border border-sandBeige/50 bg-sand px-3 py-2 text-sm focus:outline-none focus:border-seaDeep" />
+              <button type="submit" class="bg-seaDeep text-white text-xs font-semibold px-4 rounded-xl shrink-0">เพิ่ม</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="bbqCatInput" class="rounded-xl border border-sandBeige/40 bg-sandSoft/70 px-2.5 py-1.5 text-xs">
+                <option value="ซีฟู้ด">หมวด: ซีฟู้ด</option>
+                <option value="เนื้อสัตว์">หมวด: เนื้อสัตว์</option>
+                <option value="ผัก-น้ำจิ้ม-เครื่องปรุง">หมวด: ผัก-น้ำจิ้ม-เครื่องปรุง</option>
+                <option value="น้ำแข็ง & เครื่องดื่ม">หมวด: น้ำแข็ง & เครื่องดื่ม</option>
+                <option value="ของใช้ปิ้งย่าง">หมวด: ของใช้ปิ้งย่าง</option>
+              </select>
+              <select id="bbqBuyInput" class="rounded-xl border border-sandBeige/40 bg-sandSoft/70 px-2.5 py-1.5 text-xs">
+                <option value="ตลาดแสมสาร">ซื้อที่: ตลาดแสมสาร</option>
+                <option value="ขนจากบ้าน">จุดซื้อ: ขนจากบ้าน</option>
+              </select>
+            </div>
+          </form>
+        ` : ''}
+
+        <div class="space-y-3">
+          ${categories.map((cat) => {
+            const group = state.bbqItems.filter((i) => i.category === cat);
+            return `
+              <section class="bg-white rounded-3xl border border-sandBeige/35 shadow-card overflow-hidden">
+                <div class="px-4 py-2.5 bg-sandSoft/60 border-b border-sandSoft flex items-center justify-between">
+                  <h4 class="text-xs font-semibold text-seaDeep">${escapeHtml(cat)}</h4>
+                  <span class="text-[11px] text-muted">${group.filter((g) => g.checked).length}/${group.length}</span>
+                </div>
+                <div class="divide-y divide-sandSoft">
+                  ${group.map((item) => `
+                    <div class="flex items-center gap-3 px-4 py-3 ${item.checked ? 'bg-sand/50' : ''}">
+                      <button type="button" onclick="${isParent ? '' : `toggleBbq('${item.id}')`}" class="check-btn w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 ${
+                        item.checked
+                          ? 'bg-seaDeep border-seaDeep text-white'
+                          : 'border-sandBeige bg-white'
+                      } ${isParent ? 'cursor-default opacity-80' : ''}" aria-label="ติ๊กรายการ">
+                        ${item.checked ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                      </button>
+                      <div class="flex-1 min-w-0">
+                        <div class="parent-scale-text text-sm ${item.checked ? 'line-through text-muted' : 'text-ink font-medium'}">${escapeHtml(item.name)}</div>
+                        <span class="inline-block mt-0.5 text-[10px] font-medium px-2 py-0.5 rounded-full ${
+                          item.buyAt === 'ตลาดแสมสาร'
+                            ? 'bg-seaLight text-seaDeep'
+                            : 'bg-sandSoft text-muted'
+                        }">${escapeHtml(item.buyAt)}</span>
+                      </div>
+                      ${!isParent ? `
+                        <button type="button" onclick="deleteBbq('${item.id}')" class="text-xs text-muted hover:text-rose-600 px-1.5 py-1">ลบ</button>
+                      ` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+              </section>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function addBbqItem(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('bbqNameInput');
+      const name = nameInput.value.trim();
+      if (!name) return;
+      state.bbqItems.push({
+        id: genId('b'),
+        category: document.getElementById('bbqCatInput').value,
+        name,
+        buyAt: document.getElementById('bbqBuyInput').value,
+        checked: false
+      });
+      saveState();
+      render();
+      showToast(`เพิ่ม "${name}" แล้ว`);
+    }
+
+    function toggleBbq(id) {
+      const item = state.bbqItems.find((i) => i.id === id);
+      if (!item) return;
+      item.checked = !item.checked;
+      saveState();
+      render();
+    }
+
+    function deleteBbq(id) {
+      state.bbqItems = state.bbqItems.filter((i) => i.id !== id);
+      saveState();
+      render();
+    }
+
+    function renderKitchenSection(isParent) {
+      return `
+        <div class="bg-white rounded-3xl border border-sandBeige/35 shadow-card overflow-hidden">
+          <div class="px-4 py-3 bg-sandSoft/60 border-b border-sandSoft">
+            <h4 class="text-sm font-semibold text-seaDeep">เช็กอุปกรณ์ครัวบ้านพักรับรองหาดน้ำหนาว</h4>
+            <p class="text-[11px] text-muted mt-0.5">${isParent ? 'สรุปสถานะสิ่งที่ที่พักมีให้และต้องเตรียมไป' : 'แตะที่ป้ายสถานะเพื่อสลับ: รอเช็ก / ที่พักมีให้ / ต้องเอาไปเอง'}</p>
+          </div>
+          <div class="divide-y divide-sandSoft">
+            ${state.kitchenItems.map((item) => `
+              <div class="flex items-center justify-between gap-2 px-4 py-3.5">
+                <span class="parent-scale-text text-sm text-ink font-medium">${escapeHtml(item.name)}</span>
+                ${isParent ? `
+                  <span class="text-xs font-medium px-3 py-1 rounded-full border ${getKitchenBadgeClass(item.status)}">${escapeHtml(item.status)}</span>
+                ` : `
+                  <button type="button" onclick="cycleKitchenStatus('${item.id}')" class="text-xs font-medium px-3 py-1.5 rounded-full border active:scale-95 transition-all ${getKitchenBadgeClass(item.status)}">
+                    ${escapeHtml(item.status)}
+                  </button>
+                `}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function cycleKitchenStatus(id) {
+      const item = state.kitchenItems.find((i) => i.id === id);
+      if (!item) return;
+      const idx = KITCHEN_STATUSES.indexOf(item.status);
+      item.status = KITCHEN_STATUSES[(idx + 1) % KITCHEN_STATUSES.length];
+      saveState();
+      render();
+    }
+
+    function renderPackingSection(isParent) {
+      const total = state.packingItems.length;
+      const done = state.packingItems.filter((i) => i.checked).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      return `
+        <div class="bg-white rounded-3xl p-4 shadow-card border border-sandBeige/35">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm font-semibold text-seaDeep">กระเป๋า & เอกสารสำคัญ</span>
+            <span class="text-xs font-semibold text-seaMid">พร้อมแล้ว ${done}/${total}</span>
+          </div>
+          <div class="w-full h-2.5 bg-sandSoft rounded-full overflow-hidden">
+            <div class="h-full bg-seaDeep rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+        </div>
+
+        ${!isParent ? `
+          <form onsubmit="addPackingItem(event)" class="bg-white rounded-3xl p-3.5 shadow-card border border-sandBeige/35">
+            <div class="flex gap-2">
+              <input id="packingNameInput" type="text" required maxlength="120" placeholder="เพิ่มของที่ต้องเตรียม เช่น ยาประจำตัว..." class="flex-1 min-w-0 rounded-xl border border-sandBeige/50 bg-sand px-3 py-2 text-sm focus:outline-none focus:border-seaDeep" />
+              <button type="submit" class="bg-seaDeep text-white text-xs font-semibold px-4 rounded-xl shrink-0">เพิ่ม</button>
+            </div>
+          </form>
+        ` : ''}
+
+        <div class="bg-white rounded-3xl border border-sandBeige/35 shadow-card divide-y divide-sandSoft overflow-hidden">
+          ${state.packingItems.map((item) => `
+            <div class="flex items-center gap-3 px-4 py-3.5 ${item.checked ? 'bg-sand/50' : ''}">
+              <button type="button" onclick="${isParent ? '' : `togglePacking('${item.id}')`}" class="check-btn w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 ${
+                item.checked
+                  ? 'bg-seaDeep border-seaDeep text-white'
+                  : 'border-sandBeige bg-white'
+              } ${isParent ? 'cursor-default opacity-80' : ''}" aria-label="ติ๊กเช็กลิสต์">
+                ${item.checked ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+              </button>
+              <span class="parent-scale-text text-sm flex-1 ${item.checked ? 'line-through text-muted' : 'text-ink font-medium'}">${escapeHtml(item.name)}</span>
+              ${!isParent ? `
+                <button type="button" onclick="deletePacking('${item.id}')" class="text-xs text-muted hover:text-rose-600 px-1.5 py-1">ลบ</button>
+              ` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function addPackingItem(e) {
+      e.preventDefault();
+      const input = document.getElementById('packingNameInput');
+      const name = input.value.trim();
+      if (!name) return;
+      state.packingItems.push({ id: genId('p'), name, checked: false });
+      saveState();
+      render();
+      showToast(`เพิ่ม "${name}" แล้ว`);
+    }
+
+    function togglePacking(id) {
+      const item = state.packingItems.find((i) => i.id === id);
+      if (!item) return;
+      item.checked = !item.checked;
+      saveState();
+      render();
+    }
+
+    function deletePacking(id) {
+      state.packingItems = state.packingItems.filter((i) => i.id !== id);
+      saveState();
+      render();
+    }
+
+    // =========================================================================
+    // TAB 3: BUDGET & EXPENSES (บัญชีทริป)
+    // =========================================================================
+    function renderBudgetTab(isParent) {
+      const totalSpent = state.expenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+      const budget = Number(state.budgetTotal) || 0;
+      const pct = budget > 0 ? Math.min(100, Math.round((totalSpent / budget) * 100)) : 0;
+      const remaining = budget - totalSpent;
+
+      const cashTotal = state.expenses.filter((e) => e.method === 'เงินสด').reduce((s, e) => s + Number(e.amount), 0);
+      const transferTotal = state.expenses.filter((e) => e.method === 'โอน').reduce((s, e) => s + Number(e.amount), 0);
+
+      const byPayer = { 'ลูก': 0, 'พ่อ': 0, 'แม่': 0 };
+      state.expenses.forEach((e) => {
+        if (byPayer[e.payer] !== undefined) byPayer[e.payer] += Number(e.amount) || 0;
+      });
+
+      const byCat = {};
+      EXPENSE_CATEGORIES.forEach((c) => { byCat[c] = 0; });
+      state.expenses.forEach((e) => {
+        byCat[e.category] = (byCat[e.category] || 0) + (Number(e.amount) || 0);
+      });
+      const activeCats = Object.entries(byCat).filter(([, val]) => val > 0).sort((a, b) => b[1] - a[1]);
+
+      const hasSamples = state.expenses.some((e) => e.isSample);
+
+      return `
+        <div class="tab-fade space-y-3.5">
+          <!-- Budget Overview Card -->
+          <section class="rounded-3xl bg-white p-4 shadow-card border border-sandBeige/35">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-xs text-muted">ยอดใช้จ่ายรวมทั้งหมด</p>
+                <div class="text-2xl font-bold text-seaDeep mt-0.5">${formatBaht(totalSpent)} <span class="text-sm font-medium text-muted">บาท</span></div>
+              </div>
+              ${!isParent ? `
+                <button type="button" onclick="openBudgetLimitModal()" class="text-[11px] font-medium text-seaDeep bg-sandSoft hover:bg-seaLight px-3 py-1.5 rounded-full">
+                  แก้ยอดงบ
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="mt-3">
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="text-muted">งบตั้งต้น ${formatBaht(budget)} บาท</span>
+                <span class="font-semibold ${remaining < 0 ? 'text-rose-600' : 'text-seaMid'}">
+                  ${remaining < 0 ? `เกินงบ ${formatBaht(Math.abs(remaining))}` : `คงเหลือ ${formatBaht(remaining)}`} บาท (${pct}%)
+                </span>
+              </div>
+              <div class="w-full h-2.5 bg-sandSoft rounded-full overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300 ${remaining < 0 ? 'bg-rose-500' : 'bg-seaDeep'}" style="width: ${pct}%"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 mt-3.5">
+              <div class="bg-seaLight/70 rounded-2xl px-3 py-2.5">
+                <div class="text-[11px] text-muted">จ่ายแบบโอน</div>
+                <div class="text-sm font-bold text-seaDeep mt-0.5">${formatBaht(transferTotal)} ฿</div>
+              </div>
+              <div class="bg-sandSoft rounded-2xl px-3 py-2.5">
+                <div class="text-[11px] text-muted">จ่ายเงินสด</div>
+                <div class="text-sm font-bold text-seaDeep mt-0.5">${formatBaht(cashTotal)} ฿</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Payer Summary (Simple Family View) -->
+          <section class="bg-white rounded-3xl p-4 shadow-card border border-sandBeige/35">
+            <h3 class="text-xs font-semibold text-seaDeep mb-2.5">สรุปยอดที่แต่ละคนออกจ่ายไปแล้ว</h3>
+            <div class="grid grid-cols-3 gap-2">
+              ${['ลูก', 'พ่อ', 'แม่'].map((person) => `
+                <div class="bg-sand rounded-2xl border border-sandBeige/30 p-2.5 text-center">
+                  <div class="text-xs text-muted">${person}</div>
+                  <div class="text-sm font-bold text-seaDeep mt-0.5">${formatBaht(byPayer[person])}</div>
+                  <div class="text-[10px] text-muted">บาท</div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Category Horizontal Bar Chart -->
+          <section class="bg-white rounded-3xl p-4 shadow-card border border-sandBeige/35">
+            <h3 class="text-xs font-semibold text-seaDeep mb-2.5">สัดส่วนค่าใช้จ่ายตามหมวดหมู่</h3>
+            ${activeCats.length === 0 ? `
+              <p class="text-xs text-muted text-center py-2">ยังไม่มีรายการรายจ่าย</p>
+            ` : `
+              <div class="space-y-2.5">
+                ${activeCats.map(([cat, val]) => {
+                  const w = totalSpent > 0 ? Math.round((val / totalSpent) * 100) : 0;
+                  return `
+                    <div>
+                      <div class="flex justify-between text-xs mb-1">
+                        <span class="text-ink font-medium">${escapeHtml(cat)}</span>
+                        <span class="text-muted">${formatBaht(val)} ฿ (${w}%)</span>
+                      </div>
+                      <div class="w-full h-2 bg-sandSoft rounded-full overflow-hidden">
+                        <div class="h-full bg-seaMid rounded-full" style="width: ${w}%"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </section>
+
+          <!-- Add Expense Form (Child Mode Only) -->
+          ${!isParent ? `
+            <section class="bg-white rounded-3xl p-4 shadow-card border border-sandBeige/35">
+              <h3 class="text-sm font-semibold text-seaDeep mb-3">+ บันทึกรายจ่ายใหม่</h3>
+              <form id="expenseForm" onsubmit="addExpense(event)" class="space-y-2.5">
+                <input id="expTitle" type="text" required placeholder="ชื่อรายการ เช่น ค่าตั๋วเรือ / กุ้งตลาดแสมสาร" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="expAmount" type="number" step="0.01" min="0" inputmode="decimal" required placeholder="จำนวนเงิน (บาท)" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+                  <select id="expCategory" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-2.5 py-2.5 text-sm focus:outline-none focus:border-seaDeep">
+                    ${EXPENSE_CATEGORIES.map((c) => `<option value="${c}">${c}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="expMethod" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-2.5 py-2.5 text-sm focus:outline-none focus:border-seaDeep">
+                    <option value="โอน">ช่องทาง: โอน</option>
+                    <option value="เงินสด">ช่องทาง: เงินสด</option>
+                  </select>
+                  <select id="expPayer" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-2.5 py-2.5 text-sm focus:outline-none focus:border-seaDeep">
+                    <option value="ลูก">ผู้จ่าย: ลูก</option>
+                    <option value="พ่อ">ผู้จ่าย: พ่อ</option>
+                    <option value="แม่">ผู้จ่าย: แม่</option>
+                  </select>
+                </div>
+                <input id="expNote" type="text" placeholder="หมายเหตุ (ไม่บังคับ)" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2 text-sm focus:outline-none focus:border-seaDeep" />
+                <button type="submit" class="w-full py-2.5 rounded-2xl bg-seaDeep text-white text-sm font-semibold shadow-sm active:scale-[0.98] transition-transform">
+                  บันทึกรายจ่าย
+                </button>
+              </form>
+            </section>
+          ` : ''}
+
+          <!-- Expenses List -->
+          <section class="bg-white rounded-3xl border border-sandBeige/35 shadow-card overflow-hidden">
+            <div class="px-4 py-3 bg-sandSoft/60 border-b border-sandSoft flex items-center justify-between gap-2">
+              <h3 class="text-xs font-semibold text-seaDeep">รายการทั้งหมด (${state.expenses.length})</h3>
+              ${!isParent && hasSamples ? `
+                <button type="button" onclick="clearSampleExpenses()" class="text-[11px] font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-full">
+                  ล้างรายการตัวอย่าง
+                </button>
+              ` : ''}
+            </div>
+            <div class="divide-y divide-sandSoft">
+              ${state.expenses.length === 0 ? `
+                <div class="p-6 text-center text-xs text-muted">ยังไม่มีรายการบันทึกค่าใช้จ่าย</div>
+              ` : state.expenses.slice().reverse().map((exp) => `
+                <div class="px-4 py-3 flex items-start justify-between gap-3">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="parent-scale-text text-sm font-medium text-ink">${escapeHtml(exp.title)}</span>
+                      ${exp.isSample ? '<span class="text-[10px] font-medium bg-stone-100 text-stone-500 border border-stone-200 px-1.5 py-0.5 rounded-md">ตัวอย่าง (ลบได้)</span>' : ''}
+                    </div>
+                    <div class="text-[11px] text-muted mt-0.5">
+                      ${escapeHtml(exp.category)} • ${escapeHtml(exp.method)} • จ่ายโดย <strong class="text-seaDeep">${escapeHtml(exp.payer)}</strong>
+                    </div>
+                    ${exp.note ? `<div class="text-[11px] text-muted/80 mt-0.5">${escapeHtml(exp.note)}</div>` : ''}
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-sm font-bold text-seaDeep">${formatBaht(exp.amount)} ฿</div>
+                    ${!isParent ? `
+                      <button type="button" onclick="deleteExpense('${exp.id}')" class="text-[11px] text-rose-500 hover:text-rose-700 mt-1">ลบ</button>
+                    ` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function addExpense(e) {
+      e.preventDefault();
+      const title = document.getElementById('expTitle').value.trim();
+      const amount = parseFloat(document.getElementById('expAmount').value);
+      if (!title || isNaN(amount) || amount <= 0) {
+        showToast('กรุณากรอกชื่อรายการและยอดเงินให้ถูกต้อง');
+        return;
+      }
+      state.expenses.push({
+        id: genId('e'),
+        title,
+        amount,
+        category: document.getElementById('expCategory').value,
+        method: document.getElementById('expMethod').value,
+        payer: document.getElementById('expPayer').value,
+        note: document.getElementById('expNote').value.trim(),
+        isSample: false
+      });
+      saveState();
+      render();
+      showToast('บันทึกรายจ่ายเรียบร้อยแล้ว');
+    }
+
+    function deleteExpense(id) {
+      state.expenses = state.expenses.filter((e) => e.id !== id);
+      saveState();
+      render();
+      showToast('ลบรายการรายจ่ายแล้ว');
+    }
+
+    function clearSampleExpenses() {
+      state.expenses = state.expenses.filter((e) => !e.isSample);
+      saveState();
+      render();
+      showToast('ล้างรายการตัวอย่างทั้งหมดแล้ว');
+    }
+
+    function openBudgetLimitModal() {
+      openModal('แก้ไขงบประมาณตั้งต้น', `
+        <form id="budgetLimitForm" class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-seaDeep mb-1">งบประมาณรวมทั้งทริป (บาท)</label>
+            <input name="budgetTotal" type="number" inputmode="decimal" min="0" required value="${state.budgetTotal}" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-base font-semibold text-seaDeep focus:outline-none focus:border-seaDeep" />
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-2xl bg-sandSoft text-seaDeep text-sm font-medium">ยกเลิก</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-seaDeep text-white text-sm font-semibold">บันทึก</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('budgetLimitForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = parseFloat(new FormData(e.target).get('budgetTotal'));
+        if (!isNaN(val) && val >= 0) {
+          state.budgetTotal = val;
+          saveState();
+          closeModal();
+          render();
+          showToast('อัปเดตงบประมาณแล้ว');
+        }
+      });
+    }
+
+    // =========================================================================
+    // TAB 4: INFO (ข้อมูลสำคัญ)
+    // =========================================================================
+    function renderInfoTab(isParent) {
+      const info = state.tripInfo;
+      const hasPhone = Boolean((info.phone || '').trim());
+      const hasBooking = Boolean((info.bookingRef || '').trim());
+
+      return `
+        <div class="tab-fade space-y-3.5">
+          <!-- Accommodation Card -->
+          <section class="bg-white rounded-3xl p-4 shadow-card border border-sandBeige/35">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-[11px] text-seaMid font-medium">ที่พักหลัก (2 คืน)</p>
+                <h2 class="text-base font-bold text-seaDeep mt-0.5">${escapeHtml(info.name)}</h2>
+              </div>
+              ${!isParent ? `
+                <button type="button" onclick="openEditTripInfoModal()" class="text-xs font-medium text-seaDeep bg-sandSoft hover:bg-seaLight px-3 py-1.5 rounded-full shrink-0">
+                  แก้ไข
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="mt-3 space-y-2.5 parent-scale-text text-xs">
+              <div class="bg-sand rounded-2xl px-3 py-2.5">
+                <div class="text-muted text-[11px]">เบอร์ติดต่อที่พัก</div>
+                <div class="font-medium text-ink mt-0.5">${hasPhone ? escapeHtml(info.phone) : 'ยังไม่ระบุ — กดแก้ไขเพื่อใส่'}</div>
+              </div>
+              <div class="bg-sand rounded-2xl px-3 py-2.5">
+                <div class="text-muted text-[11px]">เลขที่จอง / รหัสยืนยัน</div>
+                <div class="font-medium text-ink mt-0.5">${hasBooking ? escapeHtml(info.bookingRef) : 'ยังไม่ระบุ — กดแก้ไขเพื่อใส่'}</div>
+              </div>
+              <div class="bg-sand rounded-2xl px-3 py-2.5">
+                <div class="text-muted text-[11px]">เวลาเช็กอิน – เช็กเอาต์</div>
+                <div class="font-medium text-ink mt-0.5">${escapeHtml(info.checkInOut)}</div>
+              </div>
+              <div class="bg-sand rounded-2xl px-3 py-2.5">
+                <div class="text-muted text-[11px]">ที่จอดรถ</div>
+                <div class="font-medium text-ink mt-0.5">${escapeHtml(info.parking)}</div>
+              </div>
+              <div class="bg-amber-50/80 border border-amber-200/70 rounded-2xl px-3 py-2.5">
+                <div class="text-amber-800 text-[11px] font-semibold">กฎระเบียบ / ด่านเขตทหาร</div>
+                <div class="text-amber-900/90 mt-0.5 leading-relaxed">${escapeHtml(info.militaryRules)}</div>
+              </div>
+            </div>
+
+            <div class="mt-3 flex gap-2">
+              ${hasPhone ? `
+                <a href="tel:${escapeHtml(info.phone.trim())}" class="flex-1 bg-seaDeep text-white text-xs font-semibold py-2.5 rounded-2xl text-center">
+                  โทรหาที่พัก
+                </a>
+              ` : ''}
+              <a href="${mapsUrl(info.mapsQuery)}" target="_blank" rel="noopener" class="flex-1 bg-seaLight text-seaDeep text-xs font-semibold py-2.5 rounded-2xl text-center">
+                เปิดแผนที่ที่พัก
+              </a>
+            </div>
+          </section>
+
+          <!-- Key Contacts -->
+          <section class="bg-white rounded-3xl border border-sandBeige/35 shadow-card overflow-hidden">
+            <div class="px-4 py-3 bg-sandSoft/60 border-b border-sandSoft">
+              <h3 class="text-sm font-semibold text-seaDeep">เบอร์ติดต่อสำคัญ</h3>
+            </div>
+            <div class="divide-y divide-sandSoft">
+              ${info.contacts.map((c) => {
+                const cHasPhone = Boolean((c.phone || '').trim());
+                return `
+                  <div class="px-4 py-3 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-sm font-medium text-ink">${escapeHtml(c.label)}</div>
+                      <div class="text-[11px] text-muted">${escapeHtml(c.name)}</div>
+                      <div class="text-xs mt-0.5 ${cHasPhone ? 'text-seaDeep font-semibold' : 'text-muted italic'}">
+                        ${cHasPhone ? escapeHtml(c.phone) : 'ยังไม่ระบุ — กดแก้ไขเพื่อใส่'}
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      ${cHasPhone ? `
+                        <a href="tel:${escapeHtml(c.phone.trim())}" class="bg-seaDeep text-white text-xs font-medium px-3 py-1.5 rounded-full">โทร</a>
+                      ` : ''}
+                      ${!isParent ? `
+                        <button type="button" onclick="openEditContactModal('${c.id}')" class="bg-sandSoft text-seaDeep text-xs font-medium px-2.5 py-1.5 rounded-full">แก้</button>
+                      ` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- Copy Summary for LINE -->
+          <button type="button" onclick="copyTripSummaryForLine()" class="w-full py-3.5 px-4 rounded-3xl bg-seaDeep text-white text-sm font-semibold shadow-soft flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>คัดลอกสรุปทริปส่ง LINE</span>
+          </button>
+
+          <!-- Travel Caution Card -->
+          <section class="bg-sandSoft/90 border border-sandBeige/50 rounded-3xl p-4">
+            <h3 class="text-xs font-semibold text-seaDeep mb-1.5">ข้อควรระวังช่วงเดินทาง</h3>
+            <ul class="parent-scale-text text-xs text-ink/85 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li>พก<strong>บัตรประชาชนตัวจริงทั้ง 3 คน</strong> เพื่อผ่านด่านเขตทหารและใช้ซื้อตั๋วเรือ</li>
+              <li>เผื่อเวลาช่วงเดินทางกลับจากเกาะแสมสารและเช็กสภาพคลื่นลมล่วงหน้า</li>
+              <li>หากเปิดลิงก์ในพื้นที่สัญญาณน้อย แนะนำแคปภาพตารางเวลานี้เก็บไว้ในอัลบั้ม LINE ด้วย</li>
+            </ul>
+          </section>
+
+          <!-- Reset Button (Child Mode only) -->
+          ${!isParent ? `
+            <div class="pt-1 pb-2 text-center">
+              <button type="button" onclick="openResetConfirmModal()" class="text-xs text-rose-600 hover:underline px-3 py-1.5">
+                รีเซ็ตกลับเป็นข้อมูลเริ่มต้น
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function openEditTripInfoModal() {
+      const info = state.tripInfo;
+      openModal('แก้ไขข้อมูลที่พัก', `
+        <form id="tripInfoForm" class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-seaDeep mb-1">เบอร์ติดต่อบ้านพักรับรองหาดน้ำหนาว</label>
+            <input name="phone" type="tel" placeholder="ยังไม่ระบุ" value="${escapeHtml(info.phone)}" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-seaDeep mb-1">เลขที่จอง / รหัสยืนยัน</label>
+            <input name="bookingRef" type="text" placeholder="ยังไม่ระบุ" value="${escapeHtml(info.bookingRef)}" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-seaDeep mb-1">เวลาเช็กอิน – เช็กเอาต์</label>
+            <input name="checkInOut" type="text" value="${escapeHtml(info.checkInOut)}" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-seaDeep mb-1">ข้อมูลที่จอดรถ</label>
+            <input name="parking" type="text" value="${escapeHtml(info.parking)}" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-seaDeep mb-1">กฎระเบียบ / ด่านเขตทหาร</label>
+            <textarea name="militaryRules" rows="3" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep">${escapeHtml(info.militaryRules)}</textarea>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-2xl bg-sandSoft text-seaDeep text-sm font-medium">ยกเลิก</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-seaDeep text-white text-sm font-semibold">บันทึก</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('tripInfoForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.tripInfo.phone = String(fd.get('phone')).trim();
+        state.tripInfo.bookingRef = String(fd.get('bookingRef')).trim();
+        state.tripInfo.checkInOut = String(fd.get('checkInOut')).trim();
+        state.tripInfo.parking = String(fd.get('parking')).trim();
+        state.tripInfo.militaryRules = String(fd.get('militaryRules')).trim();
+        saveState();
+        closeModal();
+        render();
+        showToast('บันทึกข้อมูลที่พักแล้ว');
+      });
+    }
+
+    function openEditContactModal(id) {
+      const c = state.tripInfo.contacts.find((x) => x.id === id);
+      if (!c) return;
+      openModal('แก้ไขเบอร์ติดต่อ', `
+        <form id="contactForm" class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-seaDeep mb-1">หัวข้อ</label>
+            <input name="label" type="text" required value="${escapeHtml(c.label)}" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-seaDeep mb-1">รายละเอียด</label>
+            <input name="name" type="text" value="${escapeHtml(c.name)}" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-seaDeep mb-1">เบอร์โทรศัพท์</label>
+            <input name="phone" type="tel" placeholder="ยังไม่ระบุ" value="${escapeHtml(c.phone)}" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-2xl bg-sandSoft text-seaDeep text-sm font-medium">ยกเลิก</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-seaDeep text-white text-sm font-semibold">บันทึก</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        c.label = String(fd.get('label')).trim();
+        c.name = String(fd.get('name')).trim();
+        c.phone = String(fd.get('phone')).trim();
+        saveState();
+        closeModal();
+        render();
+        showToast('บันทึกเบอร์ติดต่อแล้ว');
+      });
+    }
+
+    function copyTripSummaryForLine() {
+      const info = state.tripInfo;
+      const lines = [
+        '🌊 สรุปทริปครอบครัวแสมสาร (3 วัน 2 คืน)',
+        '📅 28–30 ธันวาคม 2569 | พ่อ • แม่ • ลูก',
+        `🏡 ที่พัก: ${info.name}`,
+        `📞 เบอร์ที่พัก: ${(info.phone || '').trim() || 'ยังไม่ระบุ'}`,
+        `⏰ ${info.checkInOut}`,
+        ''
+      ];
+
+      const titles = {
+        1: '— วันแรก 28 ธ.ค. (จันทร์) —',
+        2: '— วันที่ 2 29 ธ.ค. (อังคาร) —',
+        3: '— วันที่ 3 30 ธ.ค. (พุธ) —'
+      };
+
+      [1, 2, 3].forEach((d) => {
+        lines.push(titles[d]);
+        state.itinerary.filter((i) => i.day === d).forEach((item) => {
+          lines.push(`• ${item.time} ${item.title} [${item.status}]`);
+          if (item.note) lines.push(`  หมายเหตุ: ${item.note}`);
+        });
+        lines.push('');
+      });
+
+      lines.push('⚠️ สิ่งสำคัญ: อย่าลืมพกบัตรประชาชนตัวจริงทั้ง 3 คน (ผ่านด่านเขตทหาร) และเผื่อเวลาเรือกลับจากเกาะครับ');
+
+      const text = lines.join('\n');
+      const ok = copyTextFallback(text);
+      if (ok) {
+        showToast('คัดลอกสรุปทริปสำหรับส่ง LINE แล้ว!');
+      } else {
+        openModal('คัดลอกข้อความนี้ส่ง LINE', `
+          <textarea readonly rows="10" class="w-full rounded-xl border border-sandBeige/50 bg-sand p-3 text-xs leading-relaxed">${escapeHtml(text)}</textarea>
+          <button type="button" onclick="closeModal()" class="w-full mt-3 py-2.5 rounded-2xl bg-seaDeep text-white text-sm font-semibold">ปิด</button>
+        `);
+      }
+    }
+
+    function openResetConfirmModal() {
+      openModal('ยืนยันการรีเซ็ตข้อมูล', `
+        <p class="text-sm text-ink leading-relaxed mb-4">
+          ต้องการรีเซ็ตข้อมูลทั้งหมดกลับไปเป็นค่าเริ่มต้นของทริปแสมสารใช่หรือไม่? การแก้ไขที่บันทึกไว้ในเครื่องนี้จะถูกลบทั้งหมด
+        </p>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-2xl bg-sandSoft text-seaDeep text-sm font-medium">ยกเลิก</button>
+          <button type="button" onclick="confirmReset()" class="flex-1 py-2.5 rounded-2xl bg-rose-600 text-white text-sm font-semibold">ยืนยันรีเซ็ต</button>
+        </div>
+      `);
+    }
+
+    function confirmReset() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      state = getDefaultData();
+      saveState();
+      closeModal();
+      render();
+      showToast('รีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้นแล้ว');
+    }
+
+    // Boot app
+    render();
+  </script>
+</body>
+</html>
