@@ -9,6 +9,7 @@ A lightweight trip planner for the family trip to Samaesarn. It runs as a static
 - Create the `public.trip_state` table with row-level security policies for the `authenticated` role.
 - The app uses the `samaesarn-family-trip` row. Its first signed-in device seeds the row from its local data if the row is empty.
 - The Supabase publishable key is intended for browser use; never put a `service_role` key in this app.
+- The sign-in form enforces a 60-second resend cooldown to avoid duplicate magic-link emails. Supabase still controls its own email quotas and rate limits.
 
 The browser keeps a local cache for faster loading, while Supabase is the shared source of truth.
 

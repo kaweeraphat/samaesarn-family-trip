@@ -299,6 +299,8 @@
     // Storage & Default Data (Zero fake phone numbers / booking IDs / hours)
     // =========================================================================
     const STORAGE_KEY = 'samaesarn_family_trip_2569_v1';
+    const EMAIL_LINK_COOLDOWN_KEY = 'samaesarn_email_link_cooldown_until';
+    const EMAIL_LINK_COOLDOWN_MS = 60 * 1000;
     const SUPABASE_URL = 'https://plkvxpylhmtmyzhlknpq.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_g0-vTdB1D3zZ0hjRCxRDsA_hSpXoEqn';
     const TRIP_RECORD_ID = 'samaesarn-family-trip';
@@ -545,6 +547,9 @@
     let cloudSaveTimer = null;
     let cloudSaveQueue = Promise.resolve();
     let pendingSessionLoad = null;
+    let emailLinkRequestPending = false;
+    let emailLinkCooldownUntil = 0;
+    let emailLinkCooldownInterval = null;
 
     function getSharedTripData(sourceState = state) {
       const { ui, ...tripData } = sourceState;
@@ -651,16 +656,61 @@
       showAuthGate(`เชื่อมต่อข้อมูลทริปไม่สำเร็จ: ${error.message}`, Boolean(activeSession));
     }
 
+    function updateEmailLinkButton() {
+      const button = document.getElementById('sendSignInLink');
+      const secondsLeft = Math.ceil((emailLinkCooldownUntil - Date.now()) / 1000);
+      button.disabled = emailLinkRequestPending || secondsLeft > 0;
+      button.textContent = secondsLeft > 0
+        ? `ส่งลิงก์อีกครั้งได้ใน ${secondsLeft} วินาที`
+        : 'ส่งลิงก์เข้าสู่ระบบ';
+
+      if (secondsLeft <= 0 && emailLinkCooldownInterval) {
+        clearInterval(emailLinkCooldownInterval);
+        emailLinkCooldownInterval = null;
+        try {
+          localStorage.removeItem(EMAIL_LINK_COOLDOWN_KEY);
+        } catch (error) {
+          // Cooldown still expires in memory when browser storage is unavailable.
+        }
+      }
+    }
+
+    function startEmailLinkCooldown(duration = EMAIL_LINK_COOLDOWN_MS) {
+      emailLinkCooldownUntil = Date.now() + duration;
+      try {
+        localStorage.setItem(EMAIL_LINK_COOLDOWN_KEY, String(emailLinkCooldownUntil));
+      } catch (error) {
+        // Cooldown still applies in this page when browser storage is unavailable.
+      }
+      if (emailLinkCooldownInterval) clearInterval(emailLinkCooldownInterval);
+      updateEmailLinkButton();
+      emailLinkCooldownInterval = setInterval(updateEmailLinkButton, 1000);
+    }
+
+    function restoreEmailLinkCooldown() {
+      try {
+        const savedUntil = Number(localStorage.getItem(EMAIL_LINK_COOLDOWN_KEY));
+        if (Number.isFinite(savedUntil) && savedUntil > Date.now()) {
+          emailLinkCooldownUntil = savedUntil;
+          updateEmailLinkButton();
+          emailLinkCooldownInterval = setInterval(updateEmailLinkButton, 1000);
+        }
+      } catch (error) {
+        // No persisted cooldown is available; requests are still guarded while pending.
+      }
+    }
+
     async function sendSignInLink(event) {
       event.preventDefault();
+      if (emailLinkRequestPending || emailLinkCooldownUntil > Date.now()) return;
       if (!supabaseClient) {
         showAuthGate('โหลดระบบเข้าสู่ระบบไม่สำเร็จ กรุณารีเฟรชหน้า');
         return;
       }
 
       const email = document.getElementById('signInEmail').value.trim();
-      const button = document.getElementById('sendSignInLink');
-      button.disabled = true;
+      emailLinkRequestPending = true;
+      updateEmailLinkButton();
       document.getElementById('authStatus').textContent = 'กำลังส่งลิงก์เข้าสู่ระบบ…';
 
       try {
@@ -672,11 +722,18 @@
           }
         });
         if (error) throw error;
-        document.getElementById('authStatus').textContent = `ส่งลิงก์เข้าสู่ระบบไปที่ ${email} แล้ว`;
+        document.getElementById('authStatus').textContent = `ส่งลิงก์เข้าสู่ระบบไปที่ ${email} แล้ว หากยังไม่พบ โปรดตรวจโฟลเดอร์สแปมและรอก่อนขอลิงก์ใหม่`;
+        startEmailLinkCooldown();
       } catch (error) {
-        document.getElementById('authStatus').textContent = `ส่งลิงก์ไม่สำเร็จ: ${error.message}`;
+        const message = error.message || 'เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ';
+        const isRateLimit = error.status === 429 || /rate.?limit|too many requests|security purposes/i.test(message);
+        if (isRateLimit) startEmailLinkCooldown();
+        document.getElementById('authStatus').textContent = isRateLimit
+          ? `ระบบจำกัดการส่งอีเมลชั่วคราว (${message}) โปรดรอก่อนลองอีกครั้ง`
+          : `ส่งลิงก์ไม่สำเร็จ: ${message}`;
       } finally {
-        button.disabled = false;
+        emailLinkRequestPending = false;
+        updateEmailLinkButton();
       }
     }
 
@@ -703,6 +760,7 @@
 
     async function initializeAuth() {
       document.getElementById('signInForm').addEventListener('submit', sendSignInLink);
+      restoreEmailLinkCooldown();
       if (!window.tripSupabase?.createClient) {
         showAuthGate('โหลดระบบเข้าสู่ระบบไม่สำเร็จ กรุณารีเฟรชหน้า');
         return;
