@@ -315,7 +315,12 @@
       'ที่พัก',
       'เดินทาง',
       'เรือ-ดำน้ำ',
-      'ของสด-ปิ้งย่าง',
+      'ซีฟู้ด-เนื้อสัตว์',
+      'ผัก',
+      'เครื่องปรุง',
+      'น้ำจิ้ม',
+      'ของใช้ปิ้งย่าง',
+      'น้ำแข็ง-เครื่องดื่ม',
       'ร้านอาหาร-คาเฟ่',
       'อื่นๆ'
     ];
@@ -445,10 +450,10 @@
           { id: 'b3', category: 'ซีฟู้ด', name: 'หอย / ปู (ตามชอบ)', buyAt: 'ตลาดแสมสาร', checked: false },
           { id: 'b4', category: 'เนื้อสัตว์', name: 'เนื้อวัวสำหรับย่าง', buyAt: 'ขนจากบ้าน', checked: false },
           { id: 'b5', category: 'เนื้อสัตว์', name: 'หมูหมัก / ไส้กรอก', buyAt: 'ขนจากบ้าน', checked: false },
-          { id: 'b6', category: 'ผัก-น้ำจิ้ม-เครื่องปรุง', name: 'น้ำจิ้มซีฟู้ด', buyAt: 'ตลาดแสมสาร', checked: false },
-          { id: 'b7', category: 'ผัก-น้ำจิ้ม-เครื่องปรุง', name: 'เนย / กระเทียม', buyAt: 'ขนจากบ้าน', checked: false },
-          { id: 'b8', category: 'ผัก-น้ำจิ้ม-เครื่องปรุง', name: 'เกลือ / พริกไทย', buyAt: 'ขนจากบ้าน', checked: false },
-          { id: 'b9', category: 'ผัก-น้ำจิ้ม-เครื่องปรุง', name: 'ผักเคียง (ผักกาดหอม/พริก/มะนาว)', buyAt: 'ตลาดแสมสาร', checked: false },
+          { id: 'b6', category: 'น้ำจิ้ม', name: 'น้ำจิ้มซีฟู้ด', buyAt: 'ตลาดแสมสาร', checked: false },
+          { id: 'b7', category: 'เครื่องปรุง', name: 'เนย / กระเทียม', buyAt: 'ขนจากบ้าน', checked: false },
+          { id: 'b8', category: 'เครื่องปรุง', name: 'เกลือ / พริกไทย', buyAt: 'ขนจากบ้าน', checked: false },
+          { id: 'b9', category: 'ผัก', name: 'ผักเคียง (ผักกาดหอม/พริก/มะนาว)', buyAt: 'ตลาดแสมสาร', checked: false },
           { id: 'b10', category: 'น้ำแข็ง & เครื่องดื่ม', name: 'น้ำแข็ง + น้ำดื่ม + เครื่องดื่ม', buyAt: 'ตลาดแสมสาร', checked: false },
           { id: 'b11', category: 'ของใช้ปิ้งย่าง', name: 'ถ่าน + ที่จุดไฟ', buyAt: 'ขนจากบ้าน', checked: false },
           { id: 'b12', category: 'ของใช้ปิ้งย่าง', name: 'กระดาษฟอยล์ + ตะแกรง / ที่คีบ', buyAt: 'ขนจากบ้าน', checked: false }
@@ -489,7 +494,7 @@
             id: 'e_sample_2',
             title: 'ซื้อซีฟู้ดตลาดแสมสาร (ปิ้งย่าง)',
             amount: 1800,
-            category: 'ของสด-ปิ้งย่าง',
+            category: 'ซีฟู้ด-เนื้อสัตว์',
             method: 'เงินสด',
             payer: 'แม่',
             note: 'ยอดจำลองสำหรับเทสต์แยกเงินสด',
@@ -509,13 +514,35 @@
       };
     }
 
+    function normalizeTripState(source) {
+      const normalized = { ...source };
+      normalized.bbqItems = (source.bbqItems || []).map((item) => {
+        if (item.category !== 'ผัก-น้ำจิ้ม-เครื่องปรุง') return item;
+        if (item.id === 'b6' || item.name?.includes('น้ำจิ้ม')) {
+          return { ...item, category: 'น้ำจิ้ม' };
+        }
+        if (item.id === 'b7' || item.id === 'b8' || item.name?.includes('เนย') || item.name?.includes('กระเทียม') || item.name?.includes('เกลือ') || item.name?.includes('พริกไทย')) {
+          return { ...item, category: 'เครื่องปรุง' };
+        }
+        return { ...item, category: 'ผัก' };
+      });
+      normalized.expenses = (source.expenses || []).map((expense) => {
+        if (expense.category === 'ของสด-ปิ้งย่าง') {
+          return { ...expense, category: 'ซีฟู้ด-เนื้อสัตว์' };
+        }
+        return expense;
+      });
+      return normalized;
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return getDefaultData();
         const parsed = JSON.parse(raw);
         if (!parsed || typeof parsed !== 'object') return getDefaultData();
-        return { ...getDefaultData(), ...parsed, ui: { ...getDefaultData().ui, ...(parsed.ui || {}) } };
+        const loaded = { ...getDefaultData(), ...parsed, ui: { ...getDefaultData().ui, ...(parsed.ui || {}) } };
+        return normalizeTripState(loaded);
       } catch (err) {
         return getDefaultData();
       }
@@ -596,11 +623,11 @@
           throw new Error('Trip data has an invalid format');
         }
         const defaults = getDefaultData();
-        state = {
+        state = normalizeTripState({
           ...defaults,
           ...row.data,
           ui: { ...defaults.ui, ...localState.ui }
-        };
+        });
       } else {
         state = localState;
         await writeTripData(getSharedTripData());
@@ -1160,6 +1187,16 @@
         </div>
 
         ${!isParent ? `
+          <button type="button" onclick="openGroceryExpenseModal()" class="w-full rounded-3xl border border-seaMid/20 bg-seaLight/70 px-4 py-3 text-left shadow-card flex items-center justify-between">
+            <div>
+              <div class="text-sm font-semibold text-seaDeep">บันทึกค่าใช้จ่ายจากรายการของ</div>
+              <div class="text-[11px] text-muted mt-0.5">เลือกของที่ซื้อและกรอกใบเสร็จ</div>
+            </div>
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-seaDeep text-white text-lg">+</span>
+          </button>
+        ` : ''}
+
+        ${!isParent ? `
           <form onsubmit="addBbqItem(event)" class="bg-white rounded-3xl p-3.5 shadow-card border border-sandBeige/35 space-y-2.5">
             <div class="flex gap-2">
               <input id="bbqNameInput" type="text" required placeholder="เพิ่มรายการ เช่น หอยเชลล์, ข้าวโพด..." class="flex-1 rounded-xl border border-sandBeige/50 bg-sand px-3 py-2 text-sm focus:outline-none focus:border-seaDeep" />
@@ -1169,7 +1206,9 @@
               <select id="bbqCatInput" class="rounded-xl border border-sandBeige/40 bg-sandSoft/70 px-2.5 py-1.5 text-xs">
                 <option value="ซีฟู้ด">หมวด: ซีฟู้ด</option>
                 <option value="เนื้อสัตว์">หมวด: เนื้อสัตว์</option>
-                <option value="ผัก-น้ำจิ้ม-เครื่องปรุง">หมวด: ผัก-น้ำจิ้ม-เครื่องปรุง</option>
+                <option value="ผัก">หมวด: ผัก</option>
+                <option value="เครื่องปรุง">หมวด: เครื่องปรุง</option>
+                <option value="น้ำจิ้ม">หมวด: น้ำจิ้ม</option>
                 <option value="น้ำแข็ง & เครื่องดื่ม">หมวด: น้ำแข็ง & เครื่องดื่ม</option>
                 <option value="ของใช้ปิ้งย่าง">หมวด: ของใช้ปิ้งย่าง</option>
               </select>
@@ -1516,6 +1555,7 @@
                       ${escapeHtml(exp.category)} • ${escapeHtml(exp.method)} • จ่ายโดย <strong class="text-seaDeep">${escapeHtml(exp.payer)}</strong>
                     </div>
                     ${exp.note ? `<div class="text-[11px] text-muted/80 mt-0.5">${escapeHtml(exp.note)}</div>` : ''}
+                    ${exp.groceryItemIds?.length ? '<div class="text-[10px] text-seaMid mt-1">เชื่อมกับรายการปิ้งย่าง/ของ</div>' : ''}
                   </div>
                   <div class="text-right shrink-0">
                     <div class="text-sm font-bold text-seaDeep">${formatBaht(exp.amount)} ฿</div>
@@ -1559,6 +1599,103 @@
       saveState();
       render();
       showToast('ลบรายการรายจ่ายแล้ว');
+    }
+
+    function openGroceryExpenseModal() {
+      const checkedItems = state.bbqItems.filter((item) => item.checked);
+      const selectedItems = checkedItems;
+      const names = selectedItems.map((item) => item.name).join(', ');
+      const firstCategory = selectedItems.length === 1
+        ? (['ซีฟู้ด', 'เนื้อสัตว์'].includes(selectedItems[0].category)
+            ? 'ซีฟู้ด-เนื้อสัตว์'
+            : ['ผัก', 'เครื่องปรุง', 'น้ำจิ้ม', 'ของใช้ปิ้งย่าง', 'น้ำแข็ง & เครื่องดื่ม'].includes(selectedItems[0].category)
+              ? (selectedItems[0].category === 'น้ำแข็ง & เครื่องดื่ม' ? 'น้ำแข็ง-เครื่องดื่ม' : selectedItems[0].category)
+              : 'อื่นๆ')
+        : 'อื่นๆ';
+
+      openModal('บันทึกค่าใช้จ่ายจากรายการของ', `
+        <form id="groceryExpenseForm" class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-seaDeep mb-1.5">เลือกรายการที่ซื้อ</label>
+            <div class="max-h-44 overflow-y-auto rounded-2xl border border-sandBeige/40 divide-y divide-sandSoft">
+              ${state.bbqItems.map((item) => `
+                <label class="flex items-start gap-2.5 px-3 py-2.5 ${item.checked ? 'bg-seaLight/40' : 'bg-white'}">
+                  <input type="checkbox" name="groceryItemIds" value="${escapeHtml(item.id)}" ${item.checked ? 'checked' : ''} class="mt-0.5 h-4 w-4 accent-[#1b3e54]" />
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-sm font-medium text-ink">${escapeHtml(item.name)}</span>
+                    <span class="block text-[10px] text-muted mt-0.5">${escapeHtml(item.category)} • ${escapeHtml(item.buyAt)}</span>
+                  </span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-seaDeep mb-1">ชื่อรายการ</label>
+            <input id="groceryExpenseTitle" type="text" required value="ซื้อของปิ้งย่าง" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-medium text-seaDeep mb-1">ยอดใบเสร็จ (บาท)</label>
+              <input id="groceryExpenseAmount" type="number" step="0.01" min="0" inputmode="decimal" required placeholder="0.00" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-seaDeep mb-1">หมวดหมู่</label>
+              <select id="groceryExpenseCategory" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-2.5 py-2.5 text-sm focus:outline-none focus:border-seaDeep">
+                ${EXPENSE_CATEGORIES.map((category) => `<option value="${category}" ${category === firstCategory ? 'selected' : ''}>${category}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="groceryExpenseMethod" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-2.5 py-2.5 text-sm focus:outline-none focus:border-seaDeep">
+              <option value="เงินสด">ช่องทาง: เงินสด</option>
+              <option value="โอน">ช่องทาง: โอน</option>
+            </select>
+            <select id="groceryExpensePayer" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-2.5 py-2.5 text-sm focus:outline-none focus:border-seaDeep">
+              <option value="ลูก">ผู้จ่าย: ลูก</option>
+              <option value="พ่อ">ผู้จ่าย: พ่อ</option>
+              <option value="แม่">ผู้จ่าย: แม่</option>
+            </select>
+          </div>
+          <input id="groceryExpenseNote" type="text" value="${names ? `รายการจากปิ้งย่าง: ${escapeHtml(names)}` : ''}" placeholder="หมายเหตุ (ไม่บังคับ)" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-2xl bg-sandSoft text-seaDeep text-sm font-medium">ยกเลิก</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-seaDeep text-white text-sm font-semibold">บันทึกค่าใช้จ่าย</button>
+          </div>
+        </form>
+      `);
+
+      document.getElementById('groceryExpenseForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const amount = parseFloat(document.getElementById('groceryExpenseAmount').value);
+        const title = document.getElementById('groceryExpenseTitle').value.trim();
+        const selectedIds = [...new FormData(e.target).getAll('groceryItemIds')];
+        if (!title || isNaN(amount) || amount <= 0) {
+          showToast('กรุณากรอกชื่อรายการและยอดใบเสร็จให้ถูกต้อง');
+          return;
+        }
+        if (selectedIds.length === 0) {
+          showToast('กรุณาเลือกรายการของที่ซื้ออย่างน้อย 1 รายการ');
+          return;
+        }
+        const selectedNames = state.bbqItems
+          .filter((item) => selectedIds.includes(item.id))
+          .map((item) => item.name);
+        state.expenses.push({
+          id: genId('e'),
+          title,
+          amount,
+          category: document.getElementById('groceryExpenseCategory').value,
+          method: document.getElementById('groceryExpenseMethod').value,
+          payer: document.getElementById('groceryExpensePayer').value,
+          note: document.getElementById('groceryExpenseNote').value.trim() || `รายการจากปิ้งย่าง: ${selectedNames.join(', ')}`,
+          groceryItemIds: selectedIds,
+          isSample: false
+        });
+        saveState();
+        closeModal();
+        render();
+        showToast('บันทึกค่าใช้จ่ายจากรายการของแล้ว');
+      });
     }
 
     function clearSampleExpenses() {
