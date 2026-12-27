@@ -1602,16 +1602,9 @@
     }
 
     function openGroceryExpenseModal() {
-      const checkedItems = state.bbqItems.filter((item) => item.checked);
-      const selectedItems = checkedItems;
+      const selectedItems = [];
       const names = selectedItems.map((item) => item.name).join(', ');
-      const firstCategory = selectedItems.length === 1
-        ? (['ซีฟู้ด', 'เนื้อสัตว์'].includes(selectedItems[0].category)
-            ? 'ซีฟู้ด-เนื้อสัตว์'
-            : ['ผัก', 'เครื่องปรุง', 'น้ำจิ้ม', 'ของใช้ปิ้งย่าง', 'น้ำแข็ง & เครื่องดื่ม'].includes(selectedItems[0].category)
-              ? (selectedItems[0].category === 'น้ำแข็ง & เครื่องดื่ม' ? 'น้ำแข็ง-เครื่องดื่ม' : selectedItems[0].category)
-              : 'อื่นๆ')
-        : 'อื่นๆ';
+      const firstCategory = 'อื่นๆ';
 
       openModal('บันทึกค่าใช้จ่ายจากรายการของ', `
         <form id="groceryExpenseForm" class="space-y-3">
@@ -1620,7 +1613,7 @@
             <div class="max-h-44 overflow-y-auto rounded-2xl border border-sandBeige/40 divide-y divide-sandSoft">
               ${state.bbqItems.map((item) => `
                 <label class="flex items-start gap-2.5 px-3 py-2.5 ${item.checked ? 'bg-seaLight/40' : 'bg-white'}">
-                  <input type="checkbox" name="groceryItemIds" value="${escapeHtml(item.id)}" ${item.checked ? 'checked' : ''} class="mt-0.5 h-4 w-4 accent-[#1b3e54]" />
+                  <input type="checkbox" name="groceryItemIds" value="${escapeHtml(item.id)}" class="mt-0.5 h-4 w-4 accent-[#1b3e54]" />
                   <span class="min-w-0 flex-1">
                     <span class="block text-sm font-medium text-ink">${escapeHtml(item.name)}</span>
                     <span class="block text-[10px] text-muted mt-0.5">${escapeHtml(item.category)} • ${escapeHtml(item.buyAt)}</span>
@@ -1628,6 +1621,10 @@
                 </label>
               `).join('')}
             </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-seaDeep mb-1">เพิ่มรายการอื่นด้วยตัวเอง</label>
+            <input id="groceryExpenseCustomItems" type="text" placeholder="เช่น น้ำปลา 1 ขวด, ข้าวโพด 2 ลูก" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
           </div>
           <div>
             <label class="block text-xs font-medium text-seaDeep mb-1">ชื่อรายการ</label>
@@ -1669,17 +1666,19 @@
         const amount = parseFloat(document.getElementById('groceryExpenseAmount').value);
         const title = document.getElementById('groceryExpenseTitle').value.trim();
         const selectedIds = [...new FormData(e.target).getAll('groceryItemIds')];
+        const customItems = document.getElementById('groceryExpenseCustomItems').value.trim();
         if (!title || isNaN(amount) || amount <= 0) {
           showToast('กรุณากรอกชื่อรายการและยอดใบเสร็จให้ถูกต้อง');
           return;
         }
-        if (selectedIds.length === 0) {
-          showToast('กรุณาเลือกรายการของที่ซื้ออย่างน้อย 1 รายการ');
+        if (selectedIds.length === 0 && !customItems) {
+          showToast('กรุณาเลือกหรือเพิ่มรายการของที่ซื้ออย่างน้อย 1 รายการ');
           return;
         }
         const selectedNames = state.bbqItems
           .filter((item) => selectedIds.includes(item.id))
           .map((item) => item.name);
+        if (customItems) selectedNames.push(customItems);
         state.expenses.push({
           id: genId('e'),
           title,
