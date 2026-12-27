@@ -1248,6 +1248,7 @@
                         }">${escapeHtml(item.buyAt)}</span>
                       </div>
                       ${!isParent ? `
+                        <button type="button" onclick="openEditBbqModal('${item.id}')" class="text-xs text-seaDeep hover:text-seaMid px-1.5 py-1">แก้ไข</button>
                         <button type="button" onclick="deleteBbq('${item.id}')" class="text-xs text-muted hover:text-rose-600 px-1.5 py-1">ลบ</button>
                       ` : ''}
                     </div>
@@ -1277,6 +1278,53 @@
       showToast(`เพิ่ม "${name}" แล้ว`);
     }
 
+    function openEditBbqModal(id) {
+      const item = state.bbqItems.find((entry) => entry.id === id);
+      if (!item) return;
+      const categories = [...new Set([
+        'ซีฟู้ด', 'เนื้อสัตว์', 'ผัก', 'เครื่องปรุง', 'น้ำจิ้ม',
+        'น้ำแข็ง & เครื่องดื่ม', 'ของใช้ปิ้งย่าง', item.category
+      ])];
+      openModal('แก้ไขรายการของ', `
+        <form id="editBbqForm" class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-seaDeep mb-1">ชื่อรายการ</label>
+            <input name="name" type="text" maxlength="120" required value="${escapeHtml(item.name)}" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-medium text-seaDeep mb-1">หมวดหมู่</label>
+              <select name="category" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-2.5 py-2.5 text-sm focus:outline-none focus:border-seaDeep">
+                ${categories.map((category) => `<option value="${escapeHtml(category)}" ${category === item.category ? 'selected' : ''}>${escapeHtml(category)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-seaDeep mb-1">แหล่งที่มา</label>
+              <select name="buyAt" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-2.5 py-2.5 text-sm focus:outline-none focus:border-seaDeep">
+                ${['ตลาดแสมสาร', 'ขนจากบ้าน'].map((place) => `<option value="${place}" ${item.buyAt === place ? 'selected' : ''}>${place}</option>`).join('')}
+                ${!['ตลาดแสมสาร', 'ขนจากบ้าน'].includes(item.buyAt) ? `<option value="${escapeHtml(item.buyAt)}" selected>${escapeHtml(item.buyAt)}</option>` : ''}
+              </select>
+            </div>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-2xl bg-sandSoft text-seaDeep text-sm font-medium">ยกเลิก</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-seaDeep text-white text-sm font-semibold">บันทึก</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('editBbqForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const form = new FormData(e.target);
+        item.name = String(form.get('name')).trim();
+        item.category = String(form.get('category'));
+        item.buyAt = String(form.get('buyAt'));
+        saveState();
+        closeModal();
+        render();
+        showToast('อัปเดตรายการของแล้ว');
+      });
+    }
+
     function toggleBbq(id) {
       const item = state.bbqItems.find((i) => i.id === id);
       if (!item) return;
@@ -1302,13 +1350,16 @@
             ${state.kitchenItems.map((item) => `
               <div class="flex items-center justify-between gap-2 px-4 py-3.5">
                 <span class="parent-scale-text text-sm text-ink font-medium">${escapeHtml(item.name)}</span>
-                ${isParent ? `
-                  <span class="text-xs font-medium px-3 py-1 rounded-full border ${getKitchenBadgeClass(item.status)}">${escapeHtml(item.status)}</span>
-                ` : `
-                  <button type="button" onclick="cycleKitchenStatus('${item.id}')" class="text-xs font-medium px-3 py-1.5 rounded-full border active:scale-95 transition-all ${getKitchenBadgeClass(item.status)}">
-                    ${escapeHtml(item.status)}
-                  </button>
-                `}
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${isParent ? `
+                    <span class="text-xs font-medium px-3 py-1 rounded-full border ${getKitchenBadgeClass(item.status)}">${escapeHtml(item.status)}</span>
+                  ` : `
+                    <button type="button" onclick="cycleKitchenStatus('${item.id}')" class="text-xs font-medium px-3 py-1.5 rounded-full border active:scale-95 transition-all ${getKitchenBadgeClass(item.status)}">
+                      ${escapeHtml(item.status)}
+                    </button>
+                    <button type="button" onclick="openEditKitchenModal('${item.id}')" class="text-xs text-seaDeep px-1.5 py-1">แก้ไข</button>
+                  `}
+                </div>
               </div>
             `).join('')}
           </div>
@@ -1323,6 +1374,31 @@
       item.status = KITCHEN_STATUSES[(idx + 1) % KITCHEN_STATUSES.length];
       saveState();
       render();
+    }
+
+    function openEditKitchenModal(id) {
+      const item = state.kitchenItems.find((entry) => entry.id === id);
+      if (!item) return;
+      openModal('แก้ไขอุปกรณ์ครัว', `
+        <form id="editKitchenForm" class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-seaDeep mb-1">ชื่ออุปกรณ์</label>
+            <input name="name" type="text" maxlength="120" required value="${escapeHtml(item.name)}" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-2xl bg-sandSoft text-seaDeep text-sm font-medium">ยกเลิก</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-seaDeep text-white text-sm font-semibold">บันทึก</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('editKitchenForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        item.name = new FormData(e.target).get('name').toString().trim();
+        saveState();
+        closeModal();
+        render();
+        showToast('อัปเดตอุปกรณ์ครัวแล้ว');
+      });
     }
 
     function renderPackingSection(isParent) {
@@ -1362,6 +1438,7 @@
               </button>
               <span class="parent-scale-text text-sm flex-1 ${item.checked ? 'line-through text-muted' : 'text-ink font-medium'}">${escapeHtml(item.name)}</span>
               ${!isParent ? `
+                <button type="button" onclick="openEditPackingModal('${item.id}')" class="text-xs text-seaDeep hover:text-seaMid px-1.5 py-1">แก้ไข</button>
                 <button type="button" onclick="deletePacking('${item.id}')" class="text-xs text-muted hover:text-rose-600 px-1.5 py-1">ลบ</button>
               ` : ''}
             </div>
@@ -1379,6 +1456,31 @@
       saveState();
       render();
       showToast(`เพิ่ม "${name}" แล้ว`);
+    }
+
+    function openEditPackingModal(id) {
+      const item = state.packingItems.find((entry) => entry.id === id);
+      if (!item) return;
+      openModal('แก้ไขรายการกระเป๋า/เอกสาร', `
+        <form id="editPackingForm" class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-seaDeep mb-1">ชื่อรายการ</label>
+            <input name="name" type="text" maxlength="120" required value="${escapeHtml(item.name)}" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-2xl bg-sandSoft text-seaDeep text-sm font-medium">ยกเลิก</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-seaDeep text-white text-sm font-semibold">บันทึก</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('editPackingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        item.name = new FormData(e.target).get('name').toString().trim();
+        saveState();
+        closeModal();
+        render();
+        showToast('อัปเดตรายการกระเป๋า/เอกสารแล้ว');
+      });
     }
 
     function togglePacking(id) {
@@ -1560,6 +1662,7 @@
                   <div class="text-right shrink-0">
                     <div class="text-sm font-bold text-seaDeep">${formatBaht(exp.amount)} ฿</div>
                     ${!isParent ? `
+                      <button type="button" onclick="openEditExpenseModal('${exp.id}')" class="text-[11px] text-seaDeep hover:text-seaMid mt-1 mr-2">แก้ไข</button>
                       <button type="button" onclick="deleteExpense('${exp.id}')" class="text-[11px] text-rose-500 hover:text-rose-700 mt-1">ลบ</button>
                     ` : ''}
                   </div>
@@ -1592,6 +1695,91 @@
       saveState();
       render();
       showToast('บันทึกรายจ่ายเรียบร้อยแล้ว');
+    }
+
+    function openEditExpenseModal(id) {
+      const expense = state.expenses.find((entry) => entry.id === id);
+      if (!expense) return;
+      const categories = [...new Set([...EXPENSE_CATEGORIES, expense.category])];
+      const hasGroceryItems = Array.isArray(expense.groceryItemIds);
+      openModal('แก้ไขรายการรายจ่าย', `
+        <form id="editExpenseForm" class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-seaDeep mb-1">ชื่อรายการ</label>
+            <input name="title" type="text" required value="${escapeHtml(expense.title)}" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-medium text-seaDeep mb-1">จำนวนเงิน (บาท)</label>
+              <input name="amount" type="number" step="0.01" min="0.01" inputmode="decimal" required value="${escapeHtml(expense.amount)}" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-seaDeep mb-1">หมวดหมู่</label>
+              <select name="category" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-2.5 py-2.5 text-sm focus:outline-none focus:border-seaDeep">
+                ${categories.map((category) => `<option value="${escapeHtml(category)}" ${category === expense.category ? 'selected' : ''}>${escapeHtml(category)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-medium text-seaDeep mb-1">ช่องทาง</label>
+              <select name="method" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-2.5 py-2.5 text-sm focus:outline-none focus:border-seaDeep">
+                ${['เงินสด', 'โอน', expense.method].filter((value, index, values) => values.indexOf(value) === index).map((method) => `<option value="${escapeHtml(method)}" ${method === expense.method ? 'selected' : ''}>${escapeHtml(method)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-seaDeep mb-1">ผู้จ่าย</label>
+              <select name="payer" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-2.5 py-2.5 text-sm focus:outline-none focus:border-seaDeep">
+                ${['ลูก', 'พ่อ', 'แม่', expense.payer].filter((value, index, values) => values.indexOf(value) === index).map((payer) => `<option value="${escapeHtml(payer)}" ${payer === expense.payer ? 'selected' : ''}>${escapeHtml(payer)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          ${hasGroceryItems ? `
+            <div>
+              <label class="block text-xs font-medium text-seaDeep mb-1.5">รายการของที่เชื่อมไว้</label>
+              <div class="max-h-36 overflow-y-auto rounded-2xl border border-sandBeige/40 divide-y divide-sandSoft">
+                ${state.bbqItems.map((item) => `
+                  <label class="flex items-center gap-2.5 px-3 py-2">
+                    <input type="checkbox" name="groceryItemIds" value="${escapeHtml(item.id)}" ${expense.groceryItemIds.includes(item.id) ? 'checked' : ''} class="h-4 w-4 accent-[#1b3e54]" />
+                    <span class="text-sm text-ink">${escapeHtml(item.name)}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+          <div>
+            <label class="block text-xs font-medium text-seaDeep mb-1">หมายเหตุ / รายการอื่นที่เพิ่มเอง</label>
+            <input name="note" type="text" value="${escapeHtml(expense.note || '')}" class="w-full rounded-xl border border-sandBeige/50 bg-sand px-3 py-2.5 text-sm focus:outline-none focus:border-seaDeep" />
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-2xl bg-sandSoft text-seaDeep text-sm font-medium">ยกเลิก</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-seaDeep text-white text-sm font-semibold">บันทึก</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('editExpenseForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const form = new FormData(e.target);
+        const amount = Number(form.get('amount'));
+        const title = String(form.get('title')).trim();
+        if (!title || !Number.isFinite(amount) || amount <= 0) {
+          showToast('กรุณากรอกชื่อรายการและยอดเงินให้ถูกต้อง');
+          return;
+        }
+        expense.title = title;
+        expense.amount = amount;
+        expense.category = String(form.get('category'));
+        expense.method = String(form.get('method'));
+        expense.payer = String(form.get('payer'));
+        expense.note = String(form.get('note') || '').trim();
+        if (hasGroceryItems) {
+          expense.groceryItemIds = form.getAll('groceryItemIds').map(String);
+        }
+        saveState();
+        closeModal();
+        render();
+        showToast('อัปเดตรายการรายจ่ายแล้ว');
+      });
     }
 
     function deleteExpense(id) {
