@@ -983,9 +983,9 @@
                     ` : ''}
 
                     ${!isParent ? `
-                      <button type="button" onclick="cycleItineraryStatus('${item.id}')" class="text-[11px] font-medium text-seaMid bg-seaLight/70 hover:bg-seaLight px-2.5 py-2 rounded-xl transition-colors">
-                        เปลี่ยนสถานะ
-                      </button>
+                      <select aria-label="เปลี่ยนสถานะ" onchange="setItineraryStatus('${item.id}', this.value)" class="text-[11px] font-medium text-seaDeep bg-seaLight/70 border border-seaMid/20 px-2.5 py-2 rounded-xl focus:outline-none focus:border-seaDeep">
+                        ${STATUS_OPTIONS.map((status) => `<option value="${escapeHtml(status)}" ${status === item.status ? 'selected' : ''}>${escapeHtml(status)}</option>`).join('')}
+                      </select>
                       <div class="ml-auto flex items-center gap-1">
                         <button type="button" onclick="openItineraryModal('${item.id}')" class="text-[11px] font-medium text-muted hover:text-seaDeep px-2.5 py-2 rounded-xl hover:bg-sandSoft transition-colors">
                           แก้ไข
@@ -1021,11 +1021,10 @@
       `;
     }
 
-    function cycleItineraryStatus(id) {
+    function setItineraryStatus(id, status) {
       const item = state.itinerary.find((i) => i.id === id);
-      if (!item) return;
-      const idx = STATUS_OPTIONS.indexOf(item.status);
-      item.status = STATUS_OPTIONS[(idx + 1) % STATUS_OPTIONS.length];
+      if (!item || !STATUS_OPTIONS.includes(status)) return;
+      item.status = status;
       saveState();
       render();
       showToast(`เปลี่ยนสถานะเป็น "${item.status}"`);
