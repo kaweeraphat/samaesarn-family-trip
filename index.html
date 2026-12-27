@@ -320,6 +320,7 @@
       'เครื่องปรุง',
       'น้ำจิ้ม',
       'ของใช้ปิ้งย่าง',
+      'ของใช้อื่น ๆ',
       'น้ำแข็ง-เครื่องดื่ม',
       'ร้านอาหาร-คาเฟ่',
       'อื่นๆ'
@@ -1171,7 +1172,11 @@
       const done = state.bbqItems.filter((i) => i.checked).length;
       const pct = total ? Math.round((done / total) * 100) : 0;
 
-      const categories = [...new Set(state.bbqItems.map((i) => i.category))];
+      const categories = [...new Set([
+        'ซีฟู้ด', 'เนื้อสัตว์', 'ผัก', 'เครื่องปรุง', 'น้ำจิ้ม',
+        'น้ำแข็ง & เครื่องดื่ม', 'ของใช้ปิ้งย่าง', 'ของใช้อื่น ๆ',
+        ...state.bbqItems.map((item) => item.category)
+      ])];
 
       return `
         <!-- Progress Card -->
@@ -1210,6 +1215,7 @@
                 <option value="น้ำจิ้ม">หมวด: น้ำจิ้ม</option>
                 <option value="น้ำแข็ง & เครื่องดื่ม">หมวด: น้ำแข็ง & เครื่องดื่ม</option>
                 <option value="ของใช้ปิ้งย่าง">หมวด: ของใช้ปิ้งย่าง</option>
+                <option value="ของใช้อื่น ๆ">หมวด: ของใช้อื่น ๆ</option>
               </select>
               <select id="bbqBuyInput" class="rounded-xl border border-sandBeige/40 bg-sandSoft/70 px-2.5 py-1.5 text-xs">
                 <option value="ตลาดแสมสาร">ซื้อที่: ตลาดแสมสาร</option>
@@ -1282,7 +1288,7 @@
       if (!item) return;
       const categories = [...new Set([
         'ซีฟู้ด', 'เนื้อสัตว์', 'ผัก', 'เครื่องปรุง', 'น้ำจิ้ม',
-        'น้ำแข็ง & เครื่องดื่ม', 'ของใช้ปิ้งย่าง', item.category
+        'น้ำแข็ง & เครื่องดื่ม', 'ของใช้ปิ้งย่าง', 'ของใช้อื่น ๆ', item.category
       ])];
       openModal('แก้ไขรายการของ', `
         <form id="editBbqForm" class="space-y-3">
